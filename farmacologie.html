@@ -64,6 +64,71 @@
             </div>
         </div>
 
+        <!-- Basale farmacokinetiek -->
+        <div class="container">
+            <h1>Basale farmacokinetiek</h1>
+            <p class="subtitle">Halfwaardetijd, steady state en oplaaddosis</p>
+
+            <form id="pkForm">
+                <div class="form-group">
+                    <label for="pk_gewicht">Gewicht (kg)</label>
+                    <input type="number" id="pk_gewicht" min="0" step="any" placeholder="Bijv. 70">
+                </div>
+                <div class="form-group">
+                    <label for="pk_vd">Verdelingsvolume (L/kg)</label>
+                    <input type="number" id="pk_vd" min="0" step="any" placeholder="Bijv. 0.7">
+                </div>
+                <div class="form-group">
+                    <label for="pk_klaring">Klaring</label>
+                    <input type="number" id="pk_klaring" min="0" step="any" placeholder="Bijv. 5">
+                </div>
+                <div class="form-group">
+                    <label>Eenheid klaring</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="pk_klaring_eenheid" value="L/uur" checked>
+                            L/uur
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="pk_klaring_eenheid" value="ml/min">
+                            ml/min
+                        </label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="pk_dosis">Onderhoudsdosis (mg per gift)</label>
+                    <input type="number" id="pk_dosis" min="0" step="any" placeholder="Bijv. 500">
+                </div>
+                <div class="form-group">
+                    <label for="pk_interval">Doseerinterval (uur)</label>
+                    <input type="number" id="pk_interval" min="0" step="any" placeholder="Bijv. 12">
+                </div>
+                <div class="form-group">
+                    <label for="pk_f">Biologische beschikbaarheid (%)*</label>
+                    <input type="number" id="pk_f" min="0" step="any" placeholder="Bijv. 100">
+                    <div class="error" id="pk_fError">Voer een waarde in van meer dan 0 tot en met 100</div>
+                </div>
+            </form>
+            <p class="note">*Leeg = 100% (intraveneus)</p>
+
+            <div class="results show" id="pkResults">
+                <div class="result-item">
+                    <div class="result-value">
+                        <span id="pkResult">-</span>
+                    </div>
+                </div>
+            </div>
+            <p class="info-note"><strong>Verdelingsvolume (Vd):</strong> denkbeeldig volume waarover het middel zich verdeelt. Groot Vd = vooral in de weefsels.</p>
+            <p class="info-note"><strong>Halfwaardetijd</strong> = 0,693 × Vd / klaring. Tijd waarin de concentratie halveert.</p>
+            <p class="info-note"><strong>Steady state (Css)</strong> = F × dosis / (klaring × interval). Aanvoer is gelijk aan eliminatie, bereikt na 4 tot 5 halfwaardetijden.</p>
+            <p class="info-note"><strong>Oplaaddosis</strong> = Css × Vd / F. Bereikt de Css direct. Hangt af van het Vd, niet van de klaring.</p>
+            <div class="button-container">
+                <button type="button" id="resetButtonPk" class="reset-button">Reset</button>
+                <button type="button" id="copyButtonPk" class="copy-button"
+                    title="Kopieer naar klembord">Kopieer</button>
+            </div>
+        </div>
+
         <!-- Equivalente dosering corticosteroïden -->
         <div class="container">
             <h1>Corticosteroïden</h1>
@@ -254,6 +319,76 @@
         });
 
         calculateDoser();
+
+        // ============================================================
+        // Basale farmacokinetiek (één compartiment, lineaire kinetiek)
+        // ============================================================
+        let currentPkText = '-';
+
+        // Leest een positief getal; leeg of ongeldig geeft null
+        function readPositive(id) {
+            const value = parseFloat(document.getElementById(id).value);
+            return value > 0 ? value : null;
+        }
+
+        // Biologische beschikbaarheid als fractie: leeg = 1, ongeldig = null
+        function readBioavailability() {
+            const input = document.getElementById('pk_f');
+            const isEmpty = input.value === '' && !input.validity.badInput;
+            const value = parseFloat(input.value);
+            const isValid = isEmpty || (value > 0 && value <= 100);
+            document.getElementById('pk_fError').classList.toggle('show', !isValid);
+            if (!isValid) return null;
+            return isEmpty ? 1 : value / 100;
+        }
+
+        // Ongeveer drie significante cijfers, zonder hele getallen af te kappen
+        function formatPk(value) {
+            if (value >= 100) return value.toFixed(0);
+            if (value >= 10) return value.toFixed(1);
+            if (value >= 1) return value.toFixed(2);
+            return value.toPrecision(3);
+        }
+
+        function calculatePk() {
+            const gewicht = readPositive('pk_gewicht');
+            const vdPerKg = readPositive('pk_vd');
+            const klaringInvoer = readPositive('pk_klaring');
+            const eenheid = document.querySelector('input[name="pk_klaring_eenheid"]:checked').value;
+            const dosis = readPositive('pk_dosis');
+            const interval = readPositive('pk_interval');
+            const f = readBioavailability();
+
+            // 1 ml/min = 0,06 L/uur
+            const klaring = klaringInvoer && (eenheid === 'ml/min' ? klaringInvoer * 0.06 : klaringInvoer);
+            const vd = gewicht && vdPerKg && gewicht * vdPerKg;
+            const css = f && dosis && interval && klaring && f * dosis / (klaring * interval);
+
+            const lines = [];
+            if (vd) lines.push(`Verdelingsvolume = ${formatPk(vd)} L`);
+            if (vd && klaring) {
+                const halfwaardetijd = Math.LN2 * vd / klaring;
+                lines.push(`Halfwaardetijd = ${formatPk(halfwaardetijd)} uur`);
+                lines.push(`Steady state na ${formatPk(4 * halfwaardetijd)} tot ${formatPk(5 * halfwaardetijd)} uur`);
+            }
+            if (css) lines.push(`Gemiddelde spiegel (Css) = ${formatPk(css)} mg/L`);
+            if (css && vd) lines.push(`Oplaaddosis = ${formatPk(css * vd / f)} mg`);
+
+            currentPkText = lines.length > 0 ? lines.join('\n') : '-';
+            document.getElementById('pkResult').textContent = currentPkText;
+        }
+
+        document.getElementById('pkForm').addEventListener('input', calculatePk);
+
+        setupCopy('copyButtonPk', () => currentPkText);
+
+        document.getElementById('resetButtonPk').addEventListener('click', function () {
+            document.getElementById('pkForm').reset();
+            calculatePk();
+            showButtonFeedback(this, 'reset-done');
+        });
+
+        calculatePk();
 
         // ============================================================
         // Equivalente dosering corticosteroïden
