@@ -38,7 +38,7 @@ De resizer code zorgt ervoor dat de iframe automatisch meeschalen met de inhoud:
 - Geïmplementeerd in `shared.js` als `resizeIframe()`
 
 ### Flowcharts en uitleg in pop-up
-Een knop met `data-flowchart="flowcharts/bestand.png"` opent die afbeelding in een pop-up:
+Een knop met `data-flowchart="flowcharts/bestand.svg"` opent die afbeelding in een pop-up:
 - Bestanden staan in `flowcharts/`
 - `data-pdf` voegt een link naar de pdf toe, `data-breed` is voor brede flowcharts
 

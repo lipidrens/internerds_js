@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="556.8" height="556.8" viewBox="-2 -2 464 464" font-family="Helvetica, Arial, sans-serif">
+<title>PPI bij overige risicomedicatie</title>
+<defs><marker id="pijl" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0.5L8 4L0 7.5L2 4Z"/></marker></defs>
+<rect x="0" y="0" width="300" height="80" rx="32" fill="#1B4965"/>
+<text x="150" y="32.9" font-size="14" fill="#fff" text-anchor="middle" font-weight="bold">Overige risicomedicatie</text>
+<text x="150" y="45.9" font-size="10" fill="#fff" text-anchor="middle" font-weight="bold">(antitromboticum, SSRI, venlafaxine,</text>
+<text x="150" y="57.9" font-size="10" fill="#fff" text-anchor="middle" font-weight="bold">duloxetine, trazodon, spironolacton)</text>
+<path d="M150 120L250 160L150 200L50 160Z" fill="#CAE9FF" stroke="#1B4965"/>
+<text x="150" y="157.2" font-size="11" fill="#000" text-anchor="middle">Gecombineerd</text>
+<text x="150" y="170.4" font-size="11" fill="#000" text-anchor="middle">met een NSAID?</text>
+<path d="M150 260L255 305L150 350L45 305Z" fill="#CAE9FF" stroke="#1B4965"/>
+<text x="150" y="302.3" font-size="11" fill="#000" text-anchor="middle">Meerdere risicofactoren</text>
+<text x="150" y="315.5" font-size="11" fill="#000" text-anchor="middle">voor maagcomplicaties?</text>
+<path d="M250 160L280 160" fill="none" stroke="#000" marker-end="url(#pijl)"/>
+<text x="266" y="175.5" font-size="10" fill="#2D6A4F" text-anchor="middle" font-weight="bold">Ja</text>
+<path d="M255 305L280 305" fill="none" stroke="#000" marker-end="url(#pijl)"/>
+<text x="268" y="320.5" font-size="10" fill="#2D6A4F" text-anchor="middle" font-weight="bold">Ja</text>
+<path d="M150 200L150 260" fill="none" stroke="#000" marker-end="url(#pijl)"/>
+<text x="161" y="233.5" font-size="10" fill="#E07A5F" text-anchor="middle" font-weight="bold">Nee</text>
+<path d="M150 350L150 410" fill="none" stroke="#000" marker-end="url(#pijl)"/>
+<text x="161" y="383.5" font-size="10" fill="#E07A5F" text-anchor="middle" font-weight="bold">Nee</text>
+<rect x="280" y="130" width="140" height="60" rx="9" fill="#D5E8D4" stroke="#82B366"/>
+<text x="350" y="150.6" font-size="11" fill="#000" text-anchor="middle">Zie kolom 1 of 2</text>
+<text x="350" y="163.8" font-size="11" fill="#000" text-anchor="middle">(afhankelijk van</text>
+<text x="350" y="177.0" font-size="11" fill="#000" text-anchor="middle">type NSAID)</text>
+<rect x="280" y="280" width="140" height="50" rx="20" fill="#2D6A4F"/>
+<text x="350" y="309.6" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">→ Overweeg PPI</text>
+<rect x="90" y="410" width="120" height="50" rx="20" fill="#E07A5F"/>
+<text x="150" y="439.6" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">Geen PPI</text>
+<path d="M240 360H445L460 375V450H240Z" fill="#FFF2CC" stroke="#D6B656"/><path d="M445 360V375H460" fill="#F2E3B0" stroke="#D6B656"/>
+<text x="249" y="379" font-size="10" font-weight="bold">Risicofactoren voor maagcomplicaties:</text>
+<text x="249" y="391" font-size="10">• Ulcus in de voorgeschiedenis</text>
+<text x="249" y="403" font-size="10">• Hoge leeftijd</text>
+<text x="249" y="415" font-size="10">• Andere risicomedicatie</text>
+<text x="249" y="427" font-size="10">• Ernstige comorbiditeit (invaliderende</text>
+<text x="249" y="439" font-size="10">  artritis, hartfalen, diabetes)</text>
+</svg>

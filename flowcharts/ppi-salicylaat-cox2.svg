@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="532.8" height="712.8" viewBox="-2 -2 444 594" font-family="Helvetica, Arial, sans-serif">
+<title>PPI bij laaggedoseerd salicylaat of COX-2-selectief NSAID</title>
+<defs><marker id="pijl" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0.5L8 4L0 7.5L2 4Z"/></marker></defs>
+<rect x="0" y="0" width="280" height="60" rx="24" fill="#1B4965"/>
+<text x="140" y="26.5" font-size="14" fill="#fff" text-anchor="middle" font-weight="bold">Laaggedoseerd salicylaat</text>
+<text x="140" y="43.3" font-size="14" fill="#fff" text-anchor="middle" font-weight="bold">of COX-2-selectief NSAID</text>
+<path d="M140 100L240 140L140 180L40 140Z" fill="#CAE9FF" stroke="#1B4965"/>
+<text x="140" y="143.8" font-size="11" fill="#000" text-anchor="middle">Leeftijd ≥ 80 jaar?</text>
+<path d="M140 240L255 285L140 330L25 285Z" fill="#CAE9FF" stroke="#1B4965"/>
+<text x="140" y="275.7" font-size="11" fill="#000" text-anchor="middle">Leeftijd ≥ 70 jaar</text>
+<text x="140" y="288.9" font-size="11" fill="#000" text-anchor="middle">én comedicatie met</text>
+<text x="140" y="302.1" font-size="11" fill="#000" text-anchor="middle">verhoogd risico?**</text>
+<path d="M140 390L255 435L140 480L25 435Z" fill="#CAE9FF" stroke="#1B4965"/>
+<text x="140" y="425.7" font-size="11" fill="#000" text-anchor="middle">Leeftijd ≥ 60 jaar</text>
+<text x="140" y="438.9" font-size="11" fill="#000" text-anchor="middle">én ulcus/maagcomplicatie</text>
+<text x="140" y="452.1" font-size="11" fill="#000" text-anchor="middle">in voorgeschiedenis?</text>
+<path d="M240 140L340 140L340 260" fill="none" stroke="#000" marker-end="url(#pijl)"/>
+<text x="324" y="155.5" font-size="10" fill="#2D6A4F" text-anchor="middle" font-weight="bold">Ja</text>
+<path d="M255 285L280 285" fill="none" stroke="#000" marker-end="url(#pijl)"/>
+<text x="268" y="300.5" font-size="10" fill="#2D6A4F" text-anchor="middle" font-weight="bold">Ja</text>
+<path d="M255 435L340 435L340 310" fill="none" stroke="#000" marker-end="url(#pijl)"/>
+<text x="324" y="450.5" font-size="10" fill="#2D6A4F" text-anchor="middle" font-weight="bold">Ja</text>
+<path d="M140 180L140 240" fill="none" stroke="#000" marker-end="url(#pijl)"/>
+<text x="151" y="213.5" font-size="10" fill="#E07A5F" text-anchor="middle" font-weight="bold">Nee</text>
+<path d="M140 330L140 390" fill="none" stroke="#000" marker-end="url(#pijl)"/>
+<text x="151" y="363.5" font-size="10" fill="#E07A5F" text-anchor="middle" font-weight="bold">Nee</text>
+<path d="M140 480L140 540" fill="none" stroke="#000" marker-end="url(#pijl)"/>
+<text x="151" y="513.5" font-size="10" fill="#E07A5F" text-anchor="middle" font-weight="bold">Nee</text>
+<rect x="280" y="260" width="120" height="50" rx="20" fill="#2D6A4F"/>
+<text x="340" y="289.6" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">Geef PPI</text>
+<rect x="80" y="540" width="120" height="50" rx="20" fill="#E07A5F"/>
+<text x="140" y="569.5" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">Geen PPI</text>
+<path d="M255 480H425L440 495V550H255Z" fill="#FFF2CC" stroke="#D6B656"/><path d="M425 480V495H440" fill="#F2E3B0" stroke="#D6B656"/>
+<text x="264" y="495" font-size="10" font-weight="bold">Risicoverhogende comedicatie:</text>
+<text x="264" y="507" font-size="10">VKA, DOAC, heparine, clopidogrel,</text>
+<text x="264" y="519" font-size="10">prasugrel, ticagrelor, systemisch</text>
+<text x="264" y="531" font-size="10">corticosteroïd, SSRI, venlafaxine,</text>
+<text x="264" y="543" font-size="10">duloxetine, trazodon, spironolacton</text>
+</svg>
