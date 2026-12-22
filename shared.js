@@ -86,9 +86,10 @@ function getVisibleArea(anchor) {
     return { top, height };
 }
 
-// Knoppen met data-flowchart (afbeelding) openen een pop-up.
-// Optioneel: data-pdf (link naar de pdf) en data-breed (brede flowchart).
-function setupFlowcharts() {
+// Knoppen met data-flowchart (afbeelding) of data-uitleg (id van een <template>
+// met tekst) openen een pop-up. Optioneel bij een flowchart: data-pdf (link naar
+// de pdf) en data-breed (brede flowchart).
+function setupPopups() {
     const popup = document.createElement('dialog');
     popup.className = 'flowchart-popup';
     popup.setAttribute('aria-labelledby', 'flowchartTitle');
@@ -98,13 +99,17 @@ function setupFlowcharts() {
             <a class="flowchart-pdf" target="_blank" rel="noopener">Open pdf</a>
             <button type="button" class="flowchart-close" aria-label="Sluiten">&times;</button>
         </div>
-        <div class="flowchart-body"><img class="flowchart-img" alt=""></div>
+        <div class="flowchart-body">
+            <img class="flowchart-img" alt="">
+            <div class="popup-text"></div>
+        </div>
     `;
     document.body.appendChild(popup);
 
     const title = popup.querySelector('h2');
     const pdfLink = popup.querySelector('.flowchart-pdf');
     const img = popup.querySelector('.flowchart-img');
+    const text = popup.querySelector('.popup-text');
     const body = popup.querySelector('.flowchart-body');
     let activeButton = null;
 
@@ -115,20 +120,37 @@ function setupFlowcharts() {
         popup.style.setProperty('--popup-height', `${area.height}px`);
     }
 
+    function openPopup(button) {
+        activeButton = button;
+        positionPopup();
+        popup.showModal();
+        body.scrollTo(0, 0);
+    }
+
+    document.querySelectorAll('[data-uitleg]').forEach(button => {
+        button.addEventListener('click', function () {
+            title.textContent = button.closest('.container').querySelector('h1').textContent;
+            text.replaceChildren(document.getElementById(button.dataset.uitleg).content.cloneNode(true));
+            img.classList.add('hidden');
+            pdfLink.classList.add('hidden');
+            popup.classList.remove('wide');
+            openPopup(button);
+        });
+    });
+
     document.querySelectorAll('[data-flowchart]').forEach(button => {
         button.addEventListener('click', function () {
             const isWide = 'breed' in button.dataset;
             const heading = button.closest('.container').querySelector('h1').textContent;
-            activeButton = button;
             title.textContent = isWide ? heading : button.textContent;
+            text.replaceChildren();
+            img.classList.remove('hidden');
             img.src = button.dataset.flowchart;
             img.alt = `Flowchart ${title.textContent}`;
             popup.classList.toggle('wide', isWide);
             pdfLink.classList.toggle('hidden', !button.dataset.pdf);
             if (button.dataset.pdf) pdfLink.href = button.dataset.pdf;
-            positionPopup();
-            popup.showModal();
-            body.scrollTo(0, 0);
+            openPopup(button);
         });
     });
 

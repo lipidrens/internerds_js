@@ -374,6 +374,7 @@ button:active {
 }
 
 .copy-button,
+.explain-button,
 .reset-button {
     background: var(--background-white);
     border: 1.5px solid var(--border-main);
@@ -390,6 +391,7 @@ button:active {
 }
 
 .copy-button:hover,
+.explain-button:hover,
 .reset-button:hover {
     background: #f7fafc;
     border-color: #cbd5e0;
@@ -652,6 +654,67 @@ input[type="text"]:focus {
     opacity: 0;
 }
 
+/* Farmacokinetiek grafiek */
+.pk-chart {
+    margin-top: var(--spacing-md);
+}
+
+.pk-chart svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.pk-axis {
+    stroke: var(--border-main);
+    stroke-width: 1;
+}
+
+.pk-css {
+    stroke: var(--text-light);
+    stroke-width: 1;
+    stroke-dasharray: 4 4;
+}
+
+.pk-line,
+.pk-line-ref {
+    fill: none;
+    stroke: var(--primary-blue);
+    stroke-width: 2;
+    stroke-linejoin: round;
+}
+
+.pk-line-ref {
+    stroke: var(--text-light);
+}
+
+.pk-text {
+    fill: var(--text-light);
+    font-size: 0.6875rem;
+}
+
+.pk-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    margin: var(--spacing-xs) 0 var(--spacing-sm) var(--indent-sm);
+    font-size: 0.75rem;
+    color: var(--text-light);
+}
+
+.pk-legend-item::before {
+    content: "";
+    display: inline-block;
+    width: 1rem;
+    margin-right: 0.375rem;
+    vertical-align: middle;
+    border-top: 2px solid var(--primary-blue);
+}
+
+.pk-legend-ref::before {
+    border-color: var(--text-light);
+}
+
 /* Davenport diagram */
 .davenport-wrapper {
     position: relative;
@@ -765,7 +828,8 @@ input[type="text"]:focus {
     white-space: nowrap;
 }
 
-.flowchart-pdf.hidden {
+.flowchart-pdf.hidden,
+.flowchart-img.hidden {
     display: none;
 }
 
@@ -799,6 +863,17 @@ input[type="text"]:focus {
     display: block;
     max-width: 100%;
     margin: 0 auto;
+}
+
+/* Uitleg (tekst) in de pop-up */
+.popup-text {
+    max-width: 32rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.popup-text p + p {
+    margin-top: var(--spacing-sm);
 }
 
 /* Brede flowchart: vult de pop-up, op kleine schermen zijwaarts scrollen */
