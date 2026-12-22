@@ -110,9 +110,12 @@
                 </div>
             </div>
             <div class="pk-chart hidden" id="pkChartBox">
-                <svg id="pkChart" viewBox="0 0 320 172" role="img" aria-label="Concentratie in de tijd">
+                <svg id="pkChart" viewBox="0 -6 320 178" role="img" aria-label="Concentratie in de tijd">
                     <line class="pk-axis" x1="34" y1="10" x2="34" y2="140"></line>
                     <line class="pk-axis" x1="34" y1="140" x2="290" y2="140"></line>
+                    <line class="pk-css" id="pkSteady4" y1="10" y2="140"></line>
+                    <line class="pk-css" id="pkSteady5" y1="10" y2="140"></line>
+                    <text class="pk-text" id="pkSteadyLabel" y="4" text-anchor="middle">4 tot 5 × t½</text>
                     <line class="pk-css" id="pkCssLine" x1="34" x2="290"></line>
                     <path class="pk-line-ref" id="pkLineRef"></path>
                     <path class="pk-line" id="pkLine"></path>
@@ -505,6 +508,15 @@
             document.getElementById('pkCssLine').setAttribute('y1', cssY);
             document.getElementById('pkCssLine').setAttribute('y2', cssY);
             document.getElementById('pkCssLabel').setAttribute('y', cssY + 4);
+
+            // Stippellijnen waar steady state vrijwel bereikt is (4 en 5 halfwaardetijden)
+            const steadyX = count => left + count * halfwaardetijd / axis.max * (right - left);
+            [4, 5].forEach(count => {
+                const line = document.getElementById(`pkSteady${count}`);
+                line.setAttribute('x1', steadyX(count));
+                line.setAttribute('x2', steadyX(count));
+            });
+            document.getElementById('pkSteadyLabel').setAttribute('x', steadyX(4.5));
 
             const unitY = concentrationUnit(css);
             document.getElementById('pkUnitY').textContent = unitY.name;
