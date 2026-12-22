@@ -683,7 +683,7 @@ input[type="text"]:focus {
 }
 
 .pk-line-ref {
-    stroke: var(--border-main);
+    stroke: var(--text-light);
 }
 
 .pk-text {
@@ -710,13 +710,7 @@ input[type="text"]:focus {
 }
 
 .pk-legend-ref::before {
-    border-color: var(--border-main);
-}
-
-input[type="range"] {
-    width: 100%;
-    accent-color: var(--primary-blue);
-    cursor: pointer;
+    border-color: var(--text-light);
 }
 
 /* Davenport diagram */
