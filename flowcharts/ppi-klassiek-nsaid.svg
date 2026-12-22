@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="592.8" height="808.8" viewBox="-2 -2 494 674" font-family="Helvetica, Arial, sans-serif">
+<title>PPI bij klassiek NSAID</title>
+<defs><marker id="pijl" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0.5L8 4L0 7.5L2 4Z"/></marker></defs>
+<rect x="0" y="0" width="280" height="60" rx="24" fill="#1B4965"/>
+<text x="140" y="34.9" font-size="14" fill="#fff" text-anchor="middle" font-weight="bold">Klassiek NSAID</text>
+<path d="M140 100L240 140L140 180L40 140Z" fill="#CAE9FF" stroke="#1B4965"/>
+<text x="140" y="143.8" font-size="11" fill="#000" text-anchor="middle">Leeftijd ≥ 70 jaar?</text>
+<path d="M140 240L255 285L140 330L25 285Z" fill="#CAE9FF" stroke="#1B4965"/>
+<text x="140" y="282.3" font-size="11" fill="#000" text-anchor="middle">Ulcus of maagcomplicaties</text>
+<text x="140" y="295.5" font-size="11" fill="#000" text-anchor="middle">in de voorgeschiedenis?</text>
+<path d="M140 390L240 430L140 470L40 430Z" fill="#CAE9FF" stroke="#1B4965"/>
+<text x="140" y="433.9" font-size="11" fill="#000" text-anchor="middle">≥ 2 risicofactoren?*</text>
+<path d="M240 140L340 140L340 260" fill="none" stroke="#000" marker-end="url(#pijl)"/>
+<text x="324" y="155.5" font-size="10" fill="#2D6A4F" text-anchor="middle" font-weight="bold">Ja</text>
+<path d="M255 285L280 285" fill="none" stroke="#000" marker-end="url(#pijl)"/>
+<text x="268" y="300.5" font-size="10" fill="#2D6A4F" text-anchor="middle" font-weight="bold">Ja</text>
+<path d="M240 430L340 430L340 310" fill="none" stroke="#000" marker-end="url(#pijl)"/>
+<text x="324" y="445.5" font-size="10" fill="#2D6A4F" text-anchor="middle" font-weight="bold">Ja</text>
+<path d="M140 180L140 240" fill="none" stroke="#000" marker-end="url(#pijl)"/>
+<text x="151" y="213.5" font-size="10" fill="#E07A5F" text-anchor="middle" font-weight="bold">Nee</text>
+<path d="M140 330L140 390" fill="none" stroke="#000" marker-end="url(#pijl)"/>
+<text x="151" y="363.5" font-size="10" fill="#E07A5F" text-anchor="middle" font-weight="bold">Nee</text>
+<path d="M140 470L140 520" fill="none" stroke="#000" marker-end="url(#pijl)"/>
+<text x="151" y="498.5" font-size="10" fill="#E07A5F" text-anchor="middle" font-weight="bold">Nee</text>
+<rect x="280" y="260" width="120" height="50" rx="20" fill="#2D6A4F"/>
+<text x="340" y="289.6" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">Geef PPI</text>
+<rect x="80" y="520" width="120" height="50" rx="20" fill="#E07A5F"/>
+<text x="140" y="549.5" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">Geen PPI</text>
+<path d="M220 480H475L490 495V670H220Z" fill="#FFF2CC" stroke="#D6B656"/><path d="M475 480V495H490" fill="#F2E3B0" stroke="#D6B656"/>
+<text x="230" y="496" font-size="10" font-weight="bold">Risicofactoren:</text>
+<text x="246" y="516" font-size="10">•</text>
+<text x="256" y="516" font-size="10">Leeftijd 60–70 jaar</text>
+<text x="246" y="528" font-size="10">•</text>
+<text x="256" y="528" font-size="10">Ernstige invaliderende RA</text>
+<text x="246" y="540" font-size="10">•</text>
+<text x="256" y="540" font-size="10">Hartfalen</text>
+<text x="246" y="552" font-size="10">•</text>
+<text x="256" y="552" font-size="10">Diabetes mellitus</text>
+<text x="246" y="564" font-size="10">•</text>
+<text x="256" y="564" font-size="10">Hooggedoseerd NSAID (diclofenac &gt;100 mg/d,</text>
+<text x="256" y="576" font-size="10">ibuprofen &gt;1200 mg/d, naproxen &gt;500 mg/d)</text>
+<text x="246" y="588" font-size="10">•</text>
+<text x="256" y="588" font-size="10">Anticoagulantia/trombocytenremmers</text>
+<text x="256" y="600" font-size="10">(VKA, DOAC, heparine, clopidogrel,</text>
+<text x="256" y="612" font-size="10">prasugrel, ticagrelor, laagdosis salicylaat)</text>
+<text x="246" y="624" font-size="10">•</text>
+<text x="256" y="624" font-size="10">Systemisch corticoïd</text>
+<text x="246" y="636" font-size="10">•</text>
+<text x="256" y="636" font-size="10">SSRI, venlafaxine, duloxetine, trazodon</text>
+<text x="246" y="648" font-size="10">•</text>
+<text x="256" y="648" font-size="10">Spironolacton</text>
+</svg>
