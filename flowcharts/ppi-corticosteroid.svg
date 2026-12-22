@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="556.8" height="544.8" viewBox="-2 -2 464 454" font-family="Helvetica, Arial, sans-serif">
+<title>PPI bij systemisch corticosteroïd</title>
+<defs><marker id="pijl" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0.5L8 4L0 7.5L2 4Z"/></marker></defs>
+<rect x="0" y="0" width="280" height="60" rx="24" fill="#1B4965"/>
+<text x="140" y="34.9" font-size="14" fill="#fff" text-anchor="middle" font-weight="bold">Systemisch corticosteroïd</text>
+<path d="M140 100L240 140L140 180L40 140Z" fill="#CAE9FF" stroke="#1B4965"/>
+<text x="140" y="137.2" font-size="11" fill="#000" text-anchor="middle">Gecombineerd</text>
+<text x="140" y="150.4" font-size="11" fill="#000" text-anchor="middle">met een NSAID?</text>
+<path d="M140 240L255 290L140 340L25 290Z" fill="#CAE9FF" stroke="#1B4965"/>
+<text x="140" y="280.7" font-size="11" fill="#000" text-anchor="middle">&gt; 30 dagen aaneengesloten</text>
+<text x="140" y="293.9" font-size="11" fill="#000" text-anchor="middle">gebruik én ulcus in</text>
+<text x="140" y="307.1" font-size="11" fill="#000" text-anchor="middle">de voorgeschiedenis?</text>
+<path d="M240 140L270 140" fill="none" stroke="#000" marker-end="url(#pijl)"/>
+<text x="256" y="155.5" font-size="10" fill="#2D6A4F" text-anchor="middle" font-weight="bold">Ja</text>
+<path d="M255 290L280 290" fill="none" stroke="#000" marker-end="url(#pijl)"/>
+<text x="268" y="305.5" font-size="10" fill="#2D6A4F" text-anchor="middle" font-weight="bold">Ja</text>
+<path d="M140 180L140 240" fill="none" stroke="#000" marker-end="url(#pijl)"/>
+<text x="151" y="213.5" font-size="10" fill="#E07A5F" text-anchor="middle" font-weight="bold">Nee</text>
+<path d="M140 340L140 400" fill="none" stroke="#000" marker-end="url(#pijl)"/>
+<text x="151" y="373.5" font-size="10" fill="#E07A5F" text-anchor="middle" font-weight="bold">Nee</text>
+<rect x="270" y="110" width="140" height="60" rx="9" fill="#D5E8D4" stroke="#82B366"/>
+<text x="340" y="130.7" font-size="11" fill="#000" text-anchor="middle">Zie kolom 1 of 2</text>
+<text x="340" y="143.8" font-size="11" fill="#000" text-anchor="middle">(afhankelijk van</text>
+<text x="340" y="157.0" font-size="11" fill="#000" text-anchor="middle">type NSAID)</text>
+<rect x="280" y="255" width="180" height="70" rx="21" fill="#2D6A4F"/>
+<text x="370" y="282.2" font-size="12" fill="#fff" text-anchor="middle" font-weight="bold">Overweeg PPI</text>
+<text x="370" y="294.7" font-size="10" fill="#fff" text-anchor="middle">+ controleer H. pylori-status</text>
+<text x="370" y="306.7" font-size="10" fill="#fff" text-anchor="middle">(eradicatie indien positief)</text>
+<rect x="80" y="400" width="120" height="50" rx="20" fill="#E07A5F"/>
+<text x="140" y="429.6" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">Geen PPI</text>
+</svg>
