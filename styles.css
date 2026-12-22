@@ -821,14 +821,6 @@ input[type="text"]:focus {
     color: var(--text-dark);
 }
 
-.flowchart-pdf {
-    font-size: 0.875rem;
-    font-weight: 500;
-    color: var(--border-active);
-    white-space: nowrap;
-}
-
-.flowchart-pdf.hidden,
 .flowchart-img.hidden {
     display: none;
 }
