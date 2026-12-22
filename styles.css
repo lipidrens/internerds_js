@@ -374,6 +374,7 @@ button:active {
 }
 
 .copy-button,
+.explain-button,
 .reset-button {
     background: var(--background-white);
     border: 1.5px solid var(--border-main);
@@ -390,6 +391,7 @@ button:active {
 }
 
 .copy-button:hover,
+.explain-button:hover,
 .reset-button:hover {
     background: #f7fafc;
     border-color: #cbd5e0;
@@ -826,7 +828,8 @@ input[type="text"]:focus {
     white-space: nowrap;
 }
 
-.flowchart-pdf.hidden {
+.flowchart-pdf.hidden,
+.flowchart-img.hidden {
     display: none;
 }
 
@@ -860,6 +863,17 @@ input[type="text"]:focus {
     display: block;
     max-width: 100%;
     margin: 0 auto;
+}
+
+/* Uitleg (tekst) in de pop-up */
+.popup-text {
+    max-width: 32rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.popup-text p + p {
+    margin-top: var(--spacing-sm);
 }
 
 /* Brede flowchart: vult de pop-up, op kleine schermen zijwaarts scrollen */

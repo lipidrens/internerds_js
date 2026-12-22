@@ -127,13 +127,16 @@
                 </div>
                 <p class="note table-note">Gemiddelde concentratie in <span id="pkUnitY">mg/L</span>, zonder pieken en dalen per gift.</p>
             </div>
-            <p class="info-note"><strong>Verdelingsvolume (Vd):</strong> denkbeeldig volume waarover het middel zich verdeelt. Groot Vd = vooral in de weefsels.</p>
-            <p class="info-note"><strong>Biologische beschikbaarheid (F):</strong> deel van de dosis dat onveranderd de bloedbaan bereikt. Intraveneus is dit 100%, oraal vaak minder.</p>
-            <p class="info-note"><strong>Halfwaardetijd</strong> = 0,693 × Vd / klaring. Tijd waarin de concentratie halveert. Klaring in L/uur (ml/min × 0,06).</p>
-            <p class="info-note"><strong>Steady state (Css)</strong> = F × dosis / (klaring × interval). Aanvoer is gelijk aan eliminatie, bereikt na 4 tot 5 halfwaardetijden.</p>
-            <p class="info-note"><strong>Oplaaddosis</strong> = Css × Vd / F. Bereikt de Css direct. Bij een vaste doelspiegel telt alleen het Vd, niet de klaring.</p>
+            <template id="pkUitleg">
+                <p><strong>Verdelingsvolume (Vd):</strong> denkbeeldig volume waarover het middel zich verdeelt. Groot Vd = vooral in de weefsels.</p>
+                <p><strong>Biologische beschikbaarheid (F):</strong> deel van de dosis dat onveranderd de bloedbaan bereikt. Intraveneus is dit 100%, oraal vaak minder.</p>
+                <p><strong>Halfwaardetijd</strong> = 0,693 × Vd / klaring. Tijd waarin de concentratie halveert. Klaring in L/uur (ml/min × 0,06).</p>
+                <p><strong>Steady state (Css)</strong> = F × dosis / (klaring × interval). Aanvoer is gelijk aan eliminatie, bereikt na 4 tot 5 halfwaardetijden.</p>
+                <p><strong>Oplaaddosis</strong> = Css × Vd / F. Bereikt de Css direct. Bij een vaste doelspiegel telt alleen het Vd, niet de klaring.</p>
+            </template>
             <div class="button-container">
                 <button type="button" id="resetButtonPk" class="reset-button">Reset</button>
+                <button type="button" class="explain-button" data-uitleg="pkUitleg">Uitleg</button>
                 <button type="button" id="copyButtonPk" class="copy-button"
                     title="Kopieer naar klembord">Kopieer</button>
             </div>
@@ -189,12 +192,15 @@
                     </div>
                 </div>
             </div>
-            <p class="info-note"><strong>Eliminatieconstante (ke)</strong> = ln(spiegel 1 / spiegel 2) / tijd. Snelheid waarmee de concentratie daalt.</p>
-            <p class="info-note"><strong>Halfwaardetijd</strong> = 0,693 / ke. Tijd waarin de concentratie halveert.</p>
-            <p class="info-note"><strong>Spiegel 2</strong> = spiegel 1 × 0,5^(tijd / halfwaardetijd). Per halfwaardetijd blijft de helft over.</p>
-            <p class="info-note"><strong>Let op:</strong> geldt alleen na de verdelingsfase, zonder nieuwe gift tussen de spiegels, en niet bij verzadigbare eliminatie (zoals fenytoïne).</p>
+            <template id="elimUitleg">
+                <p><strong>Eliminatieconstante (ke)</strong> = ln(spiegel 1 / spiegel 2) / tijd. Snelheid waarmee de concentratie daalt.</p>
+                <p><strong>Halfwaardetijd</strong> = 0,693 / ke. Tijd waarin de concentratie halveert.</p>
+                <p><strong>Spiegel 2</strong> = spiegel 1 × 0,5^(tijd / halfwaardetijd). Per halfwaardetijd blijft de helft over.</p>
+                <p><strong>Let op:</strong> geldt alleen na de verdelingsfase, zonder nieuwe gift tussen de spiegels, en niet bij verzadigbare eliminatie (zoals fenytoïne).</p>
+            </template>
             <div class="button-container">
                 <button type="button" id="resetButtonElim" class="reset-button">Reset</button>
+                <button type="button" class="explain-button" data-uitleg="elimUitleg">Uitleg</button>
                 <button type="button" id="copyButtonElim" class="copy-button"
                     title="Kopieer naar klembord">Kopieer</button>
             </div>
@@ -880,7 +886,7 @@
         // ============================================================
         // Flowcharts QTc en PPI
         // ============================================================
-        setupFlowcharts();
+        setupPopups();
     </script>
 </body>
 
