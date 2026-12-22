@@ -79,21 +79,8 @@
                     <input type="number" id="pk_vd" min="0" step="any" placeholder="Bijv. 0.7">
                 </div>
                 <div class="form-group">
-                    <label for="pk_klaring">Klaring</label>
-                    <input type="number" id="pk_klaring" min="0" step="any" placeholder="Bijv. 5">
-                </div>
-                <div class="form-group">
-                    <label>Eenheid klaring</label>
-                    <div class="radio-group">
-                        <label class="radio-label">
-                            <input type="radio" name="pk_klaring_eenheid" value="L/uur" checked>
-                            L/uur
-                        </label>
-                        <label class="radio-label">
-                            <input type="radio" name="pk_klaring_eenheid" value="ml/min">
-                            ml/min
-                        </label>
-                    </div>
+                    <label for="pk_klaring">Klaring van het middel (ml/min)</label>
+                    <input type="number" id="pk_klaring" min="0" step="any" placeholder="Bijv. 80">
                 </div>
                 <div class="form-group">
                     <label for="pk_dosis">Onderhoudsdosis (mg per gift)</label>
@@ -119,13 +106,24 @@
                 </div>
             </div>
             <p class="info-note"><strong>Verdelingsvolume (Vd):</strong> denkbeeldig volume waarover het middel zich verdeelt. Groot Vd = vooral in de weefsels.</p>
-            <p class="info-note"><strong>Halfwaardetijd</strong> = 0,693 × Vd / klaring. Tijd waarin de concentratie halveert.</p>
+            <p class="info-note"><strong>Halfwaardetijd</strong> = 0,693 × Vd / klaring. Tijd waarin de concentratie halveert. Klaring in L/uur (ml/min × 0,06).</p>
             <p class="info-note"><strong>Steady state (Css)</strong> = F × dosis / (klaring × interval). Aanvoer is gelijk aan eliminatie, bereikt na 4 tot 5 halfwaardetijden.</p>
-            <p class="info-note"><strong>Oplaaddosis</strong> = Css × Vd / F. Bereikt de Css direct. Hangt af van het Vd, niet van de klaring.</p>
+            <p class="info-note"><strong>Oplaaddosis</strong> = Css × Vd / F. Bereikt de Css direct. Bij een vaste doelspiegel telt alleen het Vd, niet de klaring.</p>
             <div class="button-container">
                 <button type="button" id="resetButtonPk" class="reset-button">Reset</button>
                 <button type="button" id="copyButtonPk" class="copy-button"
                     title="Kopieer naar klembord">Kopieer</button>
+            </div>
+        </div>
+
+        <!-- Flowchart QTc-interacties -->
+        <div class="container">
+            <h1>QTc-interacties</h1>
+            <p class="subtitle">Bij QTc-verlengende middelen</p>
+
+            <div class="flowchart-buttons">
+                <button type="button" class="flowchart-button" data-flowchart="flowcharts/qtc-interacties.svg"
+                    data-pdf="flowcharts/qtc-interacties.pdf" data-breed>Open flowchart</button>
             </div>
         </div>
 
@@ -164,6 +162,23 @@
                 <button type="button" id="resetButtonCortico" class="reset-button">Reset</button>
                 <button type="button" id="copyButtonCortico" class="copy-button"
                     title="Kopieer naar klembord">Kopieer</button>
+            </div>
+        </div>
+
+        <!-- Flowcharts PPI (genummerd: flowchart 3 en 4 verwijzen naar "kolom 1 of 2") -->
+        <div class="container">
+            <h1>Maagbescherming (PPI)</h1>
+            <p class="subtitle">Indicatie per type medicatie</p>
+
+            <div class="flowchart-buttons">
+                <button type="button" class="flowchart-button"
+                    data-flowchart="flowcharts/ppi-klassiek-nsaid.png">1. Klassiek NSAID</button>
+                <button type="button" class="flowchart-button"
+                    data-flowchart="flowcharts/ppi-salicylaat-cox2.png">2. Laaggedoseerd salicylaat of COX-2-selectief NSAID</button>
+                <button type="button" class="flowchart-button"
+                    data-flowchart="flowcharts/ppi-corticosteroid.png">3. Systemisch corticosteroïd</button>
+                <button type="button" class="flowchart-button"
+                    data-flowchart="flowcharts/ppi-overige-risicomedicatie.png">4. Overige risicomedicatie</button>
             </div>
         </div>
 
@@ -354,13 +369,12 @@
             const gewicht = readPositive('pk_gewicht');
             const vdPerKg = readPositive('pk_vd');
             const klaringInvoer = readPositive('pk_klaring');
-            const eenheid = document.querySelector('input[name="pk_klaring_eenheid"]:checked').value;
             const dosis = readPositive('pk_dosis');
             const interval = readPositive('pk_interval');
             const f = readBioavailability();
 
             // 1 ml/min = 0,06 L/uur
-            const klaring = klaringInvoer && (eenheid === 'ml/min' ? klaringInvoer * 0.06 : klaringInvoer);
+            const klaring = klaringInvoer && klaringInvoer * 0.06;
             const vd = gewicht && vdPerKg && gewicht * vdPerKg;
             const css = f && dosis && interval && klaring && f * dosis / (klaring * interval);
 
@@ -645,6 +659,11 @@
         });
 
         calculateOpioid();
+
+        // ============================================================
+        // Flowcharts QTc en PPI
+        // ============================================================
+        setupFlowcharts();
     </script>
 </body>
 

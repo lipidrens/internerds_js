@@ -51,6 +51,100 @@ function setupCopy(buttonId, getTextFn) {
     });
 }
 
+// Zichtbaar deel van de pagina. In de iframe is de pagina net zo hoog als de
+// inhoud, dus alleen de hostpagina (iframeResizer) weet wat er in beeld is.
+let hostPageInfo = null;
+let onHostPageInfo = null;
+
+window.iFrameResizer = {
+    onReady: function () {
+        window.parentIFrame.getPageInfo(function (info) {
+            hostPageInfo = info;
+            if (onHostPageInfo) onHostPageInfo();
+        });
+    }
+};
+
+function getVisibleArea(anchor) {
+    const pageHeight = window.innerHeight;
+    let top = 0;
+    let height = pageHeight;
+
+    if (hostPageInfo) {
+        top = Math.max(0, hostPageInfo.scrollTop - hostPageInfo.offsetTop);
+        const bottom = Math.min(pageHeight,
+            hostPageInfo.scrollTop + hostPageInfo.clientHeight - hostPageInfo.offsetTop);
+        height = bottom - top;
+    } else if (window.parent !== window && pageHeight > window.screen.availHeight) {
+        // Geen info van de hostpagina: open rond de aangeklikte knop
+        height = window.screen.availHeight * 0.7;
+        top = anchor.getBoundingClientRect().top - height / 2;
+    }
+
+    height = Math.min(pageHeight, Math.max(320, height));
+    top = Math.max(0, Math.min(top, pageHeight - height));
+    return { top, height };
+}
+
+// Knoppen met data-flowchart (afbeelding) openen een pop-up.
+// Optioneel: data-pdf (link naar de pdf) en data-breed (brede flowchart).
+function setupFlowcharts() {
+    const popup = document.createElement('dialog');
+    popup.className = 'flowchart-popup';
+    popup.setAttribute('aria-labelledby', 'flowchartTitle');
+    popup.innerHTML = `
+        <div class="flowchart-header">
+            <h2 id="flowchartTitle"></h2>
+            <a class="flowchart-pdf" target="_blank" rel="noopener">Open pdf</a>
+            <button type="button" class="flowchart-close" aria-label="Sluiten">&times;</button>
+        </div>
+        <div class="flowchart-body"><img class="flowchart-img" alt=""></div>
+    `;
+    document.body.appendChild(popup);
+
+    const title = popup.querySelector('h2');
+    const pdfLink = popup.querySelector('.flowchart-pdf');
+    const img = popup.querySelector('.flowchart-img');
+    const body = popup.querySelector('.flowchart-body');
+    let activeButton = null;
+
+    function positionPopup() {
+        if (!activeButton) return;
+        const area = getVisibleArea(activeButton);
+        popup.style.setProperty('--popup-top', `${area.top}px`);
+        popup.style.setProperty('--popup-height', `${area.height}px`);
+    }
+
+    document.querySelectorAll('[data-flowchart]').forEach(button => {
+        button.addEventListener('click', function () {
+            const isWide = 'breed' in button.dataset;
+            const heading = button.closest('.container').querySelector('h1').textContent;
+            activeButton = button;
+            title.textContent = isWide ? heading : button.textContent;
+            img.src = button.dataset.flowchart;
+            img.alt = `Flowchart ${title.textContent}`;
+            popup.classList.toggle('wide', isWide);
+            pdfLink.classList.toggle('hidden', !button.dataset.pdf);
+            if (button.dataset.pdf) pdfLink.href = button.dataset.pdf;
+            positionPopup();
+            popup.showModal();
+            body.scrollTo(0, 0);
+        });
+    });
+
+    popup.querySelector('.flowchart-close').addEventListener('click', () => popup.close());
+    // Klik op de achtergrond sluit de pop-up
+    popup.addEventListener('click', e => {
+        if (e.target === popup) popup.close();
+    });
+    popup.addEventListener('close', () => {
+        activeButton = null;
+        img.removeAttribute('src');
+    });
+    window.addEventListener('resize', positionPopup);
+    onHostPageInfo = positionPopup;
+}
+
 /*! iFrame Resizer (iframeSizer.contentWindow.min.js) - v4.3.4 - 2023-02-18
 *  Desc: Include this file in any page being loaded into an iframe
 *  to force the iframe to resize to the content size.

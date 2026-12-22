@@ -687,6 +687,131 @@ input[type="text"]:focus {
     z-index: 1;
 }
 
+/* Flowcharts: knoppen en pop-up */
+.flowchart-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+}
+
+.flowchart-button {
+    background: var(--background-white);
+    border: 1.5px solid var(--border-main);
+    border-radius: var(--radius-md);
+    color: var(--text-medium);
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 500;
+    padding: var(--spacing-xs) var(--spacing-md);
+    transition: var(--transition-fast);
+    box-shadow: var(--shadow-sm);
+    margin-top: 0;
+}
+
+.flowchart-button:hover {
+    background: #f7fafc;
+    border-color: var(--border-active);
+    color: var(--border-active);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+}
+
+/* --popup-top en --popup-height (zichtbaar deel van de pagina) komen uit shared.js */
+.flowchart-popup {
+    position: fixed;
+    inset: calc(var(--popup-top, 0px) + var(--popup-height, 100vh) / 2) auto auto 50%;
+    transform: translate(-50%, -50%);
+    width: max-content;
+    max-width: calc(100% - 1.5rem);
+    max-height: calc(var(--popup-height, 100vh) - 1.5rem);
+    overflow: hidden;
+    border: 1.5px solid var(--border-main);
+    border-radius: var(--radius-lg);
+    background: var(--background-white);
+    box-shadow: var(--shadow-lg);
+}
+
+.flowchart-popup[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+.flowchart-popup::backdrop {
+    background: rgba(0, 0, 0, 0.45);
+}
+
+.flowchart-header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-bottom: 1px solid var(--border-main);
+}
+
+.flowchart-header h2 {
+    flex: 1;
+    width: 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--text-dark);
+}
+
+.flowchart-pdf {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--border-active);
+    white-space: nowrap;
+}
+
+.flowchart-pdf.hidden {
+    display: none;
+}
+
+.flowchart-close {
+    flex: 0 0 auto;
+    width: 2rem;
+    height: 2rem;
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: 1.5px solid var(--border-main);
+    border-radius: 50%;
+    box-shadow: none;
+    color: var(--text-medium);
+    font-size: 1.25rem;
+    line-height: 1;
+}
+
+.flowchart-close:hover {
+    background: #f7fafc;
+    box-shadow: none;
+    transform: none;
+}
+
+.flowchart-body {
+    overflow: auto;
+    padding: var(--spacing-md);
+}
+
+.flowchart-img {
+    display: block;
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+/* Brede flowchart: vult de pop-up, op kleine schermen zijwaarts scrollen */
+.flowchart-popup.wide {
+    width: 1200px;
+}
+
+.flowchart-popup.wide .flowchart-img {
+    width: 100%;
+    min-width: 900px;
+    max-width: none;
+}
+
 /* Responsive adjustments */
 @media (max-width: 480px) {
     .wrapper {
