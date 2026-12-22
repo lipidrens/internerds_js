@@ -105,6 +105,32 @@
                     </div>
                 </div>
             </div>
+            <div class="pk-chart">
+                <svg id="pkChart" viewBox="0 0 320 172" role="img" aria-label="Concentratie in de tijd">
+                    <line class="pk-axis" x1="34" y1="8" x2="34" y2="140"></line>
+                    <line class="pk-axis" x1="34" y1="140" x2="298" y2="140"></line>
+                    <line class="pk-css" x1="34" y1="76" x2="298" y2="76"></line>
+                    <text class="pk-text" x="29" y="80" text-anchor="end">Css</text>
+                    <text class="pk-text" x="29" y="144" text-anchor="end">0</text>
+                    <path class="pk-line-ref" id="pkLineRef"></path>
+                    <path class="pk-line" id="pkLine"></path>
+                    <g class="pk-text" id="pkTicks" text-anchor="middle"></g>
+                    <text class="pk-text" id="pkAxisLabel" x="166" y="169" text-anchor="middle"></text>
+                </svg>
+                <div class="pk-legend">
+                    <span class="pk-legend-item">Met schuifjes</span>
+                    <span class="pk-legend-item pk-legend-ref">Geen oplaaddosis, t½ × 1</span>
+                </div>
+                <div class="form-group">
+                    <label for="pk_schuif_t">Halfwaardetijd: <span id="pkSchuifT"></span></label>
+                    <input type="range" id="pk_schuif_t" min="0.5" max="3" step="0.1" value="1">
+                </div>
+                <div class="form-group">
+                    <label for="pk_schuif_ld">Oplaaddosis: <span id="pkSchuifLd"></span></label>
+                    <input type="range" id="pk_schuif_ld" min="0" max="200" step="10" value="0">
+                </div>
+                <p class="note">Gemiddeld verloop bij gelijkblijvende Css. 100% = berekende oplaaddosis.</p>
+            </div>
             <p class="info-note"><strong>Verdelingsvolume (Vd):</strong> denkbeeldig volume waarover het middel zich verdeelt. Groot Vd = vooral in de weefsels.</p>
             <p class="info-note"><strong>Biologische beschikbaarheid (F):</strong> deel van de dosis dat onveranderd de bloedbaan bereikt. Intraveneus is dit 100%, oraal vaak minder.</p>
             <p class="info-note"><strong>Halfwaardetijd</strong> = 0,693 × Vd / klaring. Tijd waarin de concentratie halveert. Klaring in L/uur (ml/min × 0,06).</p>
@@ -427,6 +453,51 @@
             return value.toPrecision(3);
         }
 
+        // Abstracte grafiek: gemiddelde concentratie ten opzichte van de Css.
+        // De x-as beslaat 6 halfwaardetijden van de uitgangssituatie.
+        const PK_CHART = { left: 34, right: 298, bottom: 140, cssY: 76, halfLives: 6 };
+
+        // C(t) / Css = 1 + (oplaadfractie - 1) × 0,5^(t / halfwaardetijd)
+        function pkCurvePath(halfLifeFactor, loadingFraction) {
+            const { left, right, bottom, cssY, halfLives } = PK_CHART;
+            const steps = 120;
+            const points = [];
+            for (let i = 0; i <= steps; i++) {
+                const t = halfLives * i / steps;
+                const level = 1 + (loadingFraction - 1) * Math.pow(0.5, t / halfLifeFactor);
+                const x = left + (right - left) * i / steps;
+                points.push(`${x.toFixed(1)},${(bottom - level * (bottom - cssY)).toFixed(1)}`);
+            }
+            return `M${points.join('L')}`;
+        }
+
+        // halfwaardetijd (uur) en oplaaddosis (mg) zijn leeg zolang ze niet te berekenen zijn
+        function drawPkChart(halfwaardetijd, oplaaddosis) {
+            const factor = parseFloat(document.getElementById('pk_schuif_t').value);
+            const percentage = parseFloat(document.getElementById('pk_schuif_ld').value);
+
+            document.getElementById('pkLineRef').setAttribute('d', pkCurvePath(1, 0));
+            document.getElementById('pkLine').setAttribute('d', pkCurvePath(factor, percentage / 100));
+
+            const { left, right, halfLives } = PK_CHART;
+            let ticks = '';
+            for (let n = 0; n <= halfLives; n++) {
+                const x = left + (right - left) * n / halfLives;
+                const uren = n * halfwaardetijd;
+                const label = halfwaardetijd && n > 0 ? (uren >= 10 ? uren.toFixed(0) : formatPk(uren)) : n;
+                ticks += `<text x="${x.toFixed(1)}" y="154">${label}</text>`;
+            }
+            document.getElementById('pkTicks').innerHTML = ticks;
+            document.getElementById('pkAxisLabel').textContent = halfwaardetijd ? 'Tijd (uur)' : 'Tijd (aantal halfwaardetijden)';
+
+            const tijdTekst = halfwaardetijd ? ` (${formatPk(factor * halfwaardetijd)} uur)` : '';
+            const dosisTekst = oplaaddosis && percentage > 0 ? ` (${formatPk(percentage / 100 * oplaaddosis)} mg)` : '';
+            document.getElementById('pkSchuifT').textContent = `× ${factor.toFixed(1)}${tijdTekst}`;
+            document.getElementById('pkSchuifLd').textContent = `${percentage}%${dosisTekst}`;
+            document.getElementById('pkChart').setAttribute('aria-label',
+                `Concentratie in de tijd: halfwaardetijd × ${factor.toFixed(1)}, start op ${percentage}% van de Css`);
+        }
+
         function calculatePk() {
             const gewicht = readPositive('pk_gewicht');
             const vdPerKg = readPositive('pk_vd');
@@ -440,26 +511,34 @@
             const vd = gewicht && vdPerKg && gewicht * vdPerKg;
             const css = f && dosis && interval && klaring && f * dosis / (klaring * interval);
 
+            const halfwaardetijd = vd && klaring && Math.LN2 * vd / klaring;
+            const oplaaddosis = css && vd && css * vd / f;
+
             const lines = [];
             if (vd) lines.push(`Verdelingsvolume = ${formatPk(vd)} L`);
-            if (vd && klaring) {
-                const halfwaardetijd = Math.LN2 * vd / klaring;
+            if (halfwaardetijd) {
                 lines.push(`Halfwaardetijd = ${formatPk(halfwaardetijd)} uur`);
                 lines.push(`Steady state na ${formatPk(4 * halfwaardetijd)} tot ${formatPk(5 * halfwaardetijd)} uur`);
             }
             if (css) lines.push(`Gemiddelde spiegel (Css) = ${formatPk(css)} mg/L`);
-            if (css && vd) lines.push(`Oplaaddosis = ${formatPk(css * vd / f)} mg`);
+            if (oplaaddosis) lines.push(`Oplaaddosis = ${formatPk(oplaaddosis)} mg`);
 
             currentPkText = lines.length > 0 ? lines.join('\n') : '-';
             document.getElementById('pkResult').textContent = currentPkText;
+            drawPkChart(halfwaardetijd, oplaaddosis);
         }
 
         document.getElementById('pkForm').addEventListener('input', calculatePk);
+        ['pk_schuif_t', 'pk_schuif_ld'].forEach(id => {
+            document.getElementById(id).addEventListener('input', calculatePk);
+        });
 
         setupCopy('copyButtonPk', () => currentPkText);
 
         document.getElementById('resetButtonPk').addEventListener('click', function () {
             document.getElementById('pkForm').reset();
+            document.getElementById('pk_schuif_t').value = 1;
+            document.getElementById('pk_schuif_ld').value = 0;
             calculatePk();
             showButtonFeedback(this, 'reset-done');
         });
