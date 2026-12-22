@@ -117,6 +117,67 @@
             </div>
         </div>
 
+        <!-- Eliminatie en spiegels -->
+        <div class="container">
+            <h1>Eliminatie en spiegels</h1>
+            <p class="subtitle">Halfwaardetijd of latere spiegel berekenen</p>
+
+            <form id="elimForm">
+                <div class="form-group">
+                    <label>Bereken</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="elim_modus" value="halfwaardetijd" checked>
+                            Halfwaardetijd
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="elim_modus" value="spiegel2">
+                            Spiegel 2
+                        </label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="elim_c1">Spiegel 1 (mg/L)</label>
+                    <input type="number" id="elim_c1" min="0" step="any" placeholder="Bijv. 20">
+                </div>
+                <div class="form-group" id="elimFieldC2">
+                    <label for="elim_c2">Spiegel 2 (mg/L)</label>
+                    <input type="number" id="elim_c2" min="0" step="any" placeholder="Bijv. 8">
+                    <div class="error" id="elim_c2Error">Spiegel 2 moet lager zijn dan spiegel 1</div>
+                </div>
+                <div class="form-group hidden" id="elimFieldTHalf">
+                    <label for="elim_t_half">Halfwaardetijd (uur)</label>
+                    <input type="number" id="elim_t_half" min="0" step="any" placeholder="Bijv. 7.5">
+                </div>
+                <div class="form-group">
+                    <label for="elim_tijd">Tijd tussen spiegel 1 en 2 (uur)</label>
+                    <input type="number" id="elim_tijd" min="0" step="any" placeholder="Bijv. 10">
+                </div>
+                <div class="form-group">
+                    <label for="elim_doel">Doelspiegel (mg/L)*</label>
+                    <input type="number" id="elim_doel" min="0" step="any" placeholder="Bijv. 5">
+                </div>
+            </form>
+            <p class="note">*Optioneel</p>
+
+            <div class="results show" id="elimResults">
+                <div class="result-item">
+                    <div class="result-value">
+                        <span id="elimResult">-</span>
+                    </div>
+                </div>
+            </div>
+            <p class="info-note"><strong>Eliminatieconstante (ke)</strong> = ln(spiegel 1 / spiegel 2) / tijd. Snelheid waarmee de concentratie daalt.</p>
+            <p class="info-note"><strong>Halfwaardetijd</strong> = 0,693 / ke. Tijd waarin de concentratie halveert.</p>
+            <p class="info-note"><strong>Spiegel 2</strong> = spiegel 1 × 0,5^(tijd / halfwaardetijd). Per halfwaardetijd blijft de helft over.</p>
+            <p class="info-note"><strong>Let op:</strong> geldt alleen na de verdelingsfase, zonder nieuwe gift tussen de spiegels, en niet bij verzadigbare eliminatie (zoals fenytoïne).</p>
+            <div class="button-container">
+                <button type="button" id="resetButtonElim" class="reset-button">Reset</button>
+                <button type="button" id="copyButtonElim" class="copy-button"
+                    title="Kopieer naar klembord">Kopieer</button>
+            </div>
+        </div>
+
         <!-- Flowchart QTc-interacties -->
         <div class="container">
             <h1>QTc-interacties</h1>
@@ -404,6 +465,60 @@
         });
 
         calculatePk();
+
+        // ============================================================
+        // Eliminatie en spiegels (eerste-orde eliminatie)
+        // ============================================================
+        let currentElimText = '-';
+
+        function calculateElim() {
+            const vraagtSpiegel2 = document.querySelector('input[name="elim_modus"]:checked').value === 'spiegel2';
+            document.getElementById('elimFieldC2').classList.toggle('hidden', vraagtSpiegel2);
+            document.getElementById('elimFieldTHalf').classList.toggle('hidden', !vraagtSpiegel2);
+
+            const c1 = readPositive('elim_c1');
+            const tijd = readPositive('elim_tijd');
+            const doel = readPositive('elim_doel');
+            let c2 = vraagtSpiegel2 ? null : readPositive('elim_c2');
+            let halfwaardetijd = vraagtSpiegel2 ? readPositive('elim_t_half') : null;
+
+            const geenDaling = Boolean(c1 && c2 && c2 >= c1);
+            document.getElementById('elim_c2Error').classList.toggle('show', geenDaling);
+
+            const lines = [];
+            if (vraagtSpiegel2 && c1 && tijd && halfwaardetijd) {
+                c2 = c1 * Math.pow(0.5, tijd / halfwaardetijd);
+                lines.push(`Spiegel 2 = ${formatPk(c2)} mg/L`);
+            } else if (!vraagtSpiegel2 && c1 && c2 && tijd && !geenDaling) {
+                halfwaardetijd = Math.LN2 * tijd / Math.log(c1 / c2);
+                lines.push(`Halfwaardetijd = ${formatPk(halfwaardetijd)} uur`);
+            }
+
+            if (lines.length > 0) {
+                lines.push(`Eliminatieconstante (ke) = ${formatPk(Math.LN2 / halfwaardetijd)} per uur`);
+                if (doel && doel < c2) {
+                    const tijdTotDoel = halfwaardetijd * Math.log2(c2 / doel);
+                    lines.push(`Doelspiegel ${formatPk(tijdTotDoel)} uur na spiegel 2`);
+                } else if (doel) {
+                    lines.push('Doelspiegel is bij spiegel 2 al bereikt');
+                }
+            }
+
+            currentElimText = lines.length > 0 ? lines.join('\n') : '-';
+            document.getElementById('elimResult').textContent = currentElimText;
+        }
+
+        document.getElementById('elimForm').addEventListener('input', calculateElim);
+
+        setupCopy('copyButtonElim', () => currentElimText);
+
+        document.getElementById('resetButtonElim').addEventListener('click', function () {
+            document.getElementById('elimForm').reset();
+            calculateElim();
+            showButtonFeedback(this, 'reset-done');
+        });
+
+        calculateElim();
 
         // ============================================================
         // Equivalente dosering corticosteroïden
