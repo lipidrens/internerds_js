@@ -40,7 +40,7 @@ De resizer code zorgt ervoor dat de iframe automatisch meeschalen met de inhoud:
 ### Flowcharts en uitleg in pop-up
 Een knop met `data-flowchart="flowcharts/bestand.svg"` opent die afbeelding in een pop-up:
 - Bestanden staan in `flowcharts/`
-- `data-pdf` voegt een link naar de pdf toe, `data-breed` is voor brede flowcharts
+- `data-breed` is voor brede flowcharts
 
 Een knop met `class="explain-button" data-uitleg="id"` opent de tekst uit `<template id="id">` in dezelfde pop-up.
 

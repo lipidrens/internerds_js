@@ -87,8 +87,8 @@ function getVisibleArea(anchor) {
 }
 
 // Knoppen met data-flowchart (afbeelding) of data-uitleg (id van een <template>
-// met tekst) openen een pop-up. Optioneel bij een flowchart: data-pdf (link naar
-// de pdf) en data-breed (brede flowchart).
+// met tekst) openen een pop-up. Optioneel bij een flowchart: data-breed (brede
+// flowchart).
 function setupPopups() {
     const popup = document.createElement('dialog');
     popup.className = 'flowchart-popup';
@@ -96,7 +96,6 @@ function setupPopups() {
     popup.innerHTML = `
         <div class="flowchart-header">
             <h2 id="flowchartTitle"></h2>
-            <a class="flowchart-pdf" target="_blank" rel="noopener">Open pdf</a>
             <button type="button" class="flowchart-close" aria-label="Sluiten">&times;</button>
         </div>
         <div class="flowchart-body">
@@ -107,7 +106,6 @@ function setupPopups() {
     document.body.appendChild(popup);
 
     const title = popup.querySelector('h2');
-    const pdfLink = popup.querySelector('.flowchart-pdf');
     const img = popup.querySelector('.flowchart-img');
     const text = popup.querySelector('.popup-text');
     const body = popup.querySelector('.flowchart-body');
@@ -132,7 +130,6 @@ function setupPopups() {
             title.textContent = button.closest('.container').querySelector('h1').textContent;
             text.replaceChildren(document.getElementById(button.dataset.uitleg).content.cloneNode(true));
             img.classList.add('hidden');
-            pdfLink.classList.add('hidden');
             popup.classList.remove('wide');
             openPopup(button);
         });
@@ -148,8 +145,6 @@ function setupPopups() {
             img.src = button.dataset.flowchart;
             img.alt = `Flowchart ${title.textContent}`;
             popup.classList.toggle('wide', isWide);
-            pdfLink.classList.toggle('hidden', !button.dataset.pdf);
-            if (button.dataset.pdf) pdfLink.href = button.dataset.pdf;
             openPopup(button);
         });
     });
