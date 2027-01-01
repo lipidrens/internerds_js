@@ -241,16 +241,8 @@
                     <label for="nier_t_half">Normale halfwaardetijd (uur)</label>
                     <input type="number" id="nier_t_half" min="0" step="any" placeholder="Bijv. 2">
                 </div>
-                <div class="form-group">
-                    <label for="nier_eigen_dosis">Eigen dosis (mg per gift)****</label>
-                    <input type="number" id="nier_eigen_dosis" min="0" step="any" placeholder="Optioneel">
-                </div>
-                <div class="form-group">
-                    <label for="nier_eigen_interval">Eigen doseerinterval (uur)****</label>
-                    <input type="number" id="nier_eigen_interval" min="0" step="any" placeholder="Optioneel">
-                </div>
             </form>
-            <p class="note">*Gebruik ml/min, niet ml/min/1,73 m²<br>**Van de typische persoon voor wie de normale dosis bij EMA of FDA is geregistreerd, leeg = 70<br>***Leeg = 100%<br>****Leeg = normale dosis of normaal interval</p>
+            <p class="note">*Gebruik ml/min, niet ml/min/1,73 m²<br>**Van de typische persoon voor wie de normale dosis bij EMA of FDA is geregistreerd, leeg = 70<br>***Leeg = 100%</p>
 
             <div class="results show" id="nierResults">
                 <div class="result-item">
@@ -260,6 +252,17 @@
                 </div>
             </div>
             <p class="note table-note">Om te begrijpen, niet om op te doseren. Zoek de dosis op: KNMP-advies, Farmacotherapeutisch Kompas, literatuur.</p>
+            <form id="nierEigenForm" class="optional-inputs">
+                <div class="form-group">
+                    <label for="nier_eigen_dosis">Eigen dosis (mg per gift)</label>
+                    <input type="number" id="nier_eigen_dosis" min="0" step="any" placeholder="Optioneel">
+                </div>
+                <div class="form-group">
+                    <label for="nier_eigen_interval">Eigen doseerinterval (uur)</label>
+                    <input type="number" id="nier_eigen_interval" min="0" step="any" placeholder="Optioneel">
+                </div>
+                <p class="note">Leeg = normale dosis of normaal interval</p>
+            </form>
             <div class="pk-chart hidden" id="nierChartBox">
                 <svg id="nierChart" viewBox="0 -6 320 178" role="img" aria-label="Hoeveelheid in het lichaam in de tijd">
                     <line class="pk-axis" x1="34" y1="10" x2="34" y2="140"></line>
@@ -860,12 +863,15 @@
             drawNierChart(normaal, schema, factor);
         }
 
-        document.getElementById('nierForm').addEventListener('input', calculateNier);
+        ['nierForm', 'nierEigenForm'].forEach(id => {
+            document.getElementById(id).addEventListener('input', calculateNier);
+        });
 
         setupCopy('copyButtonNier', () => currentNierText);
 
         document.getElementById('resetButtonNier').addEventListener('click', function () {
             document.getElementById('nierForm').reset();
+            document.getElementById('nierEigenForm').reset();
             calculateNier();
             showButtonFeedback(this, 'reset-done');
         });
