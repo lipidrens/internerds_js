@@ -261,7 +261,7 @@
                     <label for="nier_eigen_interval">Eigen doseerinterval (uur)</label>
                     <input type="number" id="nier_eigen_interval" min="0" step="any" placeholder="Optioneel">
                 </div>
-                <p class="note">Leeg = normale dosis of normaal interval</p>
+                <p class="note">Leeg = normale dosis of normaal interval. Een suggestie telt pas mee als je die zelf invult.</p>
             </form>
             <div class="pk-chart hidden" id="nierChartBox">
                 <svg id="nierChart" viewBox="0 -18 364 190" role="img" aria-label="Hoeveelheid in het lichaam in de tijd">
@@ -282,13 +282,14 @@
                     <span class="pk-legend-item" id="nierLegend"></span>
                     <span class="pk-legend-item pk-legend-ref">Persoon bij registratie</span>
                 </div>
-                <p class="note table-note">Vanaf de eerste gift. Stippellijnen = gemiddelde in steady state.</p>
+                <p class="note table-note">Stippellijnen = gemiddelde in steady state.</p>
             </div>
             <template id="nierUitleg">
                 <p><strong>Nierfunctie bij registratie:</strong> de nierfunctie van de typische persoon voor wie de normale dosis bij EMA of FDA is geregistreerd. Rowland &amp; Tozer nemen iemand van 60 jaar met een kreatinineklaring van 70 ml/min. Is een middel vooral bij jongere mensen onderzocht, vul dan een hogere waarde in.</p>
                 <p><strong>Hoe is die 70 berekend?</strong> Met Cockcroft-Gault: (140 − leeftijd) × gewicht × 1,23 (man) of 1,04 (vrouw) / kreatinine in µmol/l. Man, 60 jaar, 80 kg, kreatinine 106: 74 ml/min. Vrouw, 60 jaar, 70 kg, kreatinine 88: 66 ml/min. Gemiddeld 70.</p>
                 <p><strong>Dosis per tijd</strong> = normaal × (fe × nierfunctie patiënt / nierfunctie bij registratie + (1 − fe)). Alleen het deel via de nier (fe) neemt af. De halfwaardetijd wordt evenveel langer.</p>
                 <p><strong>Dosis of interval?</strong> Interval langer: zelfde piek en dal als normaal. Dosis omlaag: zelfde gemiddelde, maar vlakker.</p>
+                <p><strong>Eigen dosis en interval:</strong> het gemiddelde blijft gelijk als eigen dosis / eigen interval = benodigde dosis per tijd. Een 2× hogere dosis vraagt dus een 2× langer interval. De suggestie in het lege vakje volgt deze regel.</p>
                 <p><strong>Het gemiddelde</strong> is over de tijd, niet het midden tussen piek en dal. Gemiddelde = dosis per uur × halfwaardetijd / 0,693.</p>
                 <p><strong>Steady state</strong> duurt langer. Bij een lagere dosis is daarom soms een oplaaddosis nodig.</p>
                 <p><strong>Dit is een versimpeling.</strong> De regel klopt niet bij een instabiele nierfunctie, dialyse, actieve metabolieten (M6G bij morfine), een veranderd verdelingsvolume (digoxine), veranderde eiwitbinding (fenytoïne), een lagere niet-renale klaring (bupropion) of verzadigbare kinetiek.</p>
@@ -823,6 +824,19 @@
             return `${parseFloat(formatPk(dosis))} mg per ${parseFloat(formatPk(interval))} uur`;
         }
 
+        // Suggestie (grijs, telt niet mee) voor het lege eigen veld, met hetzelfde gemiddelde als bij
+        // registratie: eigen dosis / eigen interval = factor × normale dosis / normaal interval
+        function suggestNier(dosis, interval, factor) {
+            const dosisPerUur = dosis && interval && factor && factor * dosis / interval;
+            const eigenDosis = readPositive('nier_eigen_dosis');
+            const eigenInterval = readPositive('nier_eigen_interval');
+            const setSuggestion = (id, value) => {
+                document.getElementById(id).placeholder = value ? `Suggestie: ${parseFloat(formatPk(value))}` : 'Optioneel';
+            };
+            setSuggestion('nier_eigen_dosis', dosisPerUur && eigenInterval && eigenInterval * dosisPerUur);
+            setSuggestion('nier_eigen_interval', dosisPerUur && eigenDosis && eigenDosis / dosisPerUur);
+        }
+
         function calculateNier() {
             const patient = readPositive('nier_patient');
             const registratie = readWithDefault('nier_registratie', 70, value => value > 0);
@@ -883,6 +897,7 @@
             currentNierText = lines.length > 0 ? lines.join('\n') : '-';
             document.getElementById('nierResult').textContent = currentNierText;
             drawNierChart(normaal, schema, factor);
+            suggestNier(dosis, interval, factor);
         }
 
         ['nierForm', 'nierEigenForm'].forEach(id => {
