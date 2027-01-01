@@ -209,6 +209,99 @@
             </div>
         </div>
 
+        <!-- Dosering bij verminderde nierfunctie -->
+        <div class="container">
+            <h1>Verminderde nierfunctie</h1>
+            <p class="subtitle">Dosis of interval aanpassen</p>
+
+            <form id="nierForm">
+                <div class="form-group">
+                    <label for="nier_patient">Nierfunctie patiënt (ml/min)*</label>
+                    <input type="number" id="nier_patient" min="0" step="any" placeholder="Bijv. 20">
+                </div>
+                <div class="form-group">
+                    <label for="nier_registratie">Nierfunctie bij registratie (ml/min)**</label>
+                    <input type="number" id="nier_registratie" min="0" step="any" placeholder="Bijv. 70">
+                    <div class="error" id="nier_registratieError">Voer een waarde in van meer dan 0</div>
+                </div>
+                <div class="form-group">
+                    <label for="nier_fe">Deel via de nier, fe (%)***</label>
+                    <input type="number" id="nier_fe" min="0" max="100" step="any" placeholder="Bijv. 100">
+                    <div class="error" id="nier_feError">Voer een waarde in van 0 tot en met 100</div>
+                </div>
+                <div class="form-group">
+                    <label for="nier_dosis">Normale dosis (mg per gift)</label>
+                    <input type="number" id="nier_dosis" min="0" step="any" placeholder="Bijv. 500">
+                </div>
+                <div class="form-group">
+                    <label for="nier_interval">Normaal doseerinterval (uur)</label>
+                    <input type="number" id="nier_interval" min="0" step="any" placeholder="Bijv. 12">
+                </div>
+                <div class="form-group">
+                    <label for="nier_t_half">Normale halfwaardetijd (uur)</label>
+                    <input type="number" id="nier_t_half" min="0" step="any" placeholder="Bijv. 2">
+                </div>
+            </form>
+            <p class="note">*Gebruik ml/min, niet ml/min/1,73 m²<br>**Van de typische persoon voor wie de normale dosis bij EMA of FDA is geregistreerd, leeg = 70<br>***Leeg = 100%</p>
+
+            <div class="results show" id="nierResults">
+                <div class="result-item">
+                    <div class="result-value">
+                        <span id="nierResult">-</span>
+                    </div>
+                </div>
+            </div>
+            <p class="note table-note">Om te begrijpen, niet om op te doseren. Zoek de dosis op: KNMP-advies, Farmacotherapeutisch Kompas, literatuur.</p>
+            <form id="nierEigenForm" class="optional-inputs">
+                <div class="form-group">
+                    <label for="nier_eigen_dosis">Eigen dosis (mg per gift)</label>
+                    <input type="number" id="nier_eigen_dosis" min="0" step="any" placeholder="Optioneel">
+                </div>
+                <div class="form-group">
+                    <label for="nier_eigen_interval">Eigen doseerinterval (uur)</label>
+                    <input type="number" id="nier_eigen_interval" min="0" step="any" placeholder="Optioneel">
+                </div>
+                <p class="note">Leeg = normale dosis of normaal interval</p>
+            </form>
+            <div class="pk-chart hidden" id="nierChartBox">
+                <svg id="nierChart" viewBox="0 -18 364 190" role="img" aria-label="Hoeveelheid in het lichaam in de tijd">
+                    <line class="pk-axis" x1="34" y1="10" x2="34" y2="140"></line>
+                    <line class="pk-axis" x1="34" y1="140" x2="290" y2="140"></line>
+                    <path class="pk-line-ref" id="nierLineRef"></path>
+                    <path class="pk-line" id="nierLine"></path>
+                    <line class="pk-css" id="nierGemLineRef" x1="34" x2="290"></line>
+                    <line class="pk-css pk-css-main" id="nierGemLine" x1="34" x2="290"></line>
+                    <text class="pk-text" x="4" y="-6">Hoeveelheid in het lichaam (mg)</text>
+                    <text class="pk-text" id="nierGemLabelRef"></text>
+                    <text class="pk-text pk-text-main" id="nierGemLabel"></text>
+                    <g class="pk-text" id="nierTicksY" text-anchor="end"></g>
+                    <g class="pk-text" id="nierTicksX" text-anchor="middle"></g>
+                    <text class="pk-text" id="nierAxisLabel" x="162" y="169" text-anchor="middle"></text>
+                </svg>
+                <div class="pk-legend">
+                    <span class="pk-legend-item" id="nierLegend"></span>
+                    <span class="pk-legend-item pk-legend-ref">Persoon bij registratie</span>
+                </div>
+                <p class="note table-note">Vanaf de eerste gift. Stippellijnen = gemiddelde in steady state.</p>
+            </div>
+            <template id="nierUitleg">
+                <p><strong>Nierfunctie bij registratie:</strong> de nierfunctie van de typische persoon voor wie de normale dosis bij EMA of FDA is geregistreerd. Rowland &amp; Tozer nemen iemand van 60 jaar met een kreatinineklaring van 70 ml/min. Is een middel vooral bij jongere mensen onderzocht, vul dan een hogere waarde in.</p>
+                <p><strong>Hoe is die 70 berekend?</strong> Met Cockcroft-Gault: (140 − leeftijd) × gewicht × 1,23 (man) of 1,04 (vrouw) / kreatinine in µmol/l. Man, 60 jaar, 80 kg, kreatinine 106: 74 ml/min. Vrouw, 60 jaar, 70 kg, kreatinine 88: 66 ml/min. Gemiddeld 70.</p>
+                <p><strong>Dosis per tijd</strong> = normaal × (fe × nierfunctie patiënt / nierfunctie bij registratie + (1 − fe)). Alleen het deel via de nier (fe) neemt af. De halfwaardetijd wordt evenveel langer.</p>
+                <p><strong>Dosis of interval?</strong> Interval langer: zelfde piek en dal als normaal. Dosis omlaag: zelfde gemiddelde, maar vlakker.</p>
+                <p><strong>Het gemiddelde</strong> is over de tijd, niet het midden tussen piek en dal. Gemiddelde = dosis per uur × halfwaardetijd / 0,693.</p>
+                <p><strong>Steady state</strong> duurt langer. Bij een lagere dosis is daarom soms een oplaaddosis nodig.</p>
+                <p><strong>Dit is een versimpeling.</strong> De regel klopt niet bij een instabiele nierfunctie, dialyse, actieve metabolieten (M6G bij morfine), een veranderd verdelingsvolume (digoxine), veranderde eiwitbinding (fenytoïne), een lagere niet-renale klaring (bupropion) of verzadigbare kinetiek.</p>
+                <p><strong>Bronnen:</strong> Rowland &amp; Tozer, 5e druk, hoofdstuk 14 (p. 414) en 15 (p. 450-463). EMA-richtlijn nierfunctie (EMA/CHMP/83874/2014). FDA-richtlijn nierfunctie (maart 2024).</p>
+            </template>
+            <div class="button-container">
+                <button type="button" id="resetButtonNier" class="reset-button">Reset</button>
+                <button type="button" class="explain-button" data-uitleg="nierUitleg">Uitleg</button>
+                <button type="button" id="copyButtonNier" class="copy-button"
+                    title="Kopieer naar klembord">Kopieer</button>
+            </div>
+        </div>
+
         <!-- Flowchart QTc-interacties -->
         <div class="container">
             <h1>QTc-interacties</h1>
@@ -439,15 +532,14 @@
             return value > 0 ? value : null;
         }
 
-        // Biologische beschikbaarheid als fractie: leeg = 1, ongeldig = null
-        function readBioavailability() {
-            const input = document.getElementById('pk_f');
+        // Veld met standaardwaarde: leeg = standaard, ongeldig = null plus foutmelding
+        function readWithDefault(id, standaard, isGeldig) {
+            const input = document.getElementById(id);
             const isEmpty = input.value === '' && !input.validity.badInput;
-            const value = parseFloat(input.value);
-            const isValid = isEmpty || (value > 0 && value <= 100);
-            document.getElementById('pk_fError').classList.toggle('show', !isValid);
-            if (!isValid) return null;
-            return isEmpty ? 1 : value / 100;
+            const value = isEmpty ? standaard : parseFloat(input.value);
+            const isValid = isGeldig(value);
+            document.getElementById(`${id}Error`).classList.toggle('show', !isValid);
+            return isValid ? value : null;
         }
 
         // Ongeveer drie significante cijfers, zonder hele getallen af te kappen
@@ -493,6 +585,17 @@
             return `M${points.join('L')}`;
         }
 
+        // Getallen en bijschrift bij de assen; prefix is het begin van de element-id's
+        function drawPkTicks(prefix, axis, maxY) {
+            const { left, right, top, bottom } = PK_CHART;
+            const tickText = value => parseFloat(value.toPrecision(3));
+            document.getElementById(`${prefix}TicksX`).innerHTML = [0, 0.25, 0.5, 0.75, 1].map(part =>
+                `<text x="${left + part * (right - left)}" y="154">${tickText(part * axis.max / axis.unitHours)}</text>`).join('');
+            document.getElementById(`${prefix}TicksY`).innerHTML = [0, 0.5, 1].map(part =>
+                `<text x="29" y="${bottom - part * (bottom - top) + 4}">${tickText(part * maxY)}</text>`).join('');
+            document.getElementById(`${prefix}AxisLabel`).textContent = `Tijd (${axis.unit})`;
+        }
+
         function drawPkChart({ css, halfwaardetijd, oplaaddosis, startLevel }) {
             document.getElementById('pkChartBox').classList.toggle('hidden', !css || !halfwaardetijd);
             if (!css || !halfwaardetijd) return;
@@ -521,13 +624,7 @@
             const unitY = concentrationUnit(css);
             document.getElementById('pkUnitY').textContent = unitY.name;
 
-            const fractions = [0, 0.25, 0.5, 0.75, 1];
-            const tickText = value => parseFloat(value.toPrecision(3));
-            document.getElementById('pkTicksX').innerHTML = fractions.map(part =>
-                `<text x="${left + part * (right - left)}" y="154">${tickText(part * axis.max / axis.unitHours)}</text>`).join('');
-            document.getElementById('pkTicksY').innerHTML = [0, 0.5, 1].map(part =>
-                `<text x="29" y="${bottom - part * (bottom - top) + 4}">${tickText(part * maxLevel * unitY.factor)}</text>`).join('');
-            document.getElementById('pkAxisLabel').textContent = `Tijd (${axis.unit})`;
+            drawPkTicks('pk', axis, maxLevel * unitY.factor);
             document.getElementById('pkLegendLoading').textContent = `Met oplaaddosis (${formatPk(oplaaddosis)} mg)`;
             document.getElementById('pkChart').setAttribute('aria-label',
                 `Concentratie in de tijd: met oplaaddosis start de lijn op ${formatPk(startLevel * unitY.factor)} ${unitY.name}, zonder op 0. Beide gaan naar de Css van ${formatPk(css * unitY.factor)} ${unitY.name}.`);
@@ -539,7 +636,8 @@
             const klaringInvoer = readPositive('pk_klaring');
             const dosis = readPositive('pk_dosis');
             const interval = readPositive('pk_interval');
-            const f = readBioavailability();
+            const fPercentage = readWithDefault('pk_f', 100, value => value > 0 && value <= 100);
+            const f = fPercentage && fPercentage / 100;
 
             // 1 ml/min = 0,06 L/uur
             const klaring = klaringInvoer && klaringInvoer * 0.06;
@@ -638,6 +736,169 @@
         });
 
         calculateElim();
+
+        // ============================================================
+        // Dosering bij verminderde nierfunctie (Rowland & Tozer)
+        // Alles als hoeveelheid in het lichaam (mg), dus zonder verdelingsvolume
+        // ============================================================
+        let currentNierText = '-';
+
+        // Piek, dal en gemiddelde (mg) in steady state
+        function steadyState({ dosis, interval, halfwaardetijd }) {
+            const k = Math.LN2 / halfwaardetijd;
+            const piek = dosis / (1 - Math.exp(-k * interval));
+            return { piek, dal: piek * Math.exp(-k * interval), gemiddelde: dosis / (k * interval) };
+        }
+
+        // Zaagtand vanaf de eerste gift. Bij heel veel giften wordt niet elke gift getekend.
+        function sawtoothPath(schema, maxTime, maxLevel) {
+            const { left, right, top, bottom } = PK_CHART;
+            const { dosis, interval, halfwaardetijd } = schema;
+            const k = Math.LN2 / halfwaardetijd;
+            const { piek } = steadyState(schema);
+            const giftStap = Math.ceil(maxTime / interval / 300);
+            const points = [];
+            const addPoint = (time, level) => points.push(
+                `${(left + time / maxTime * (right - left)).toFixed(1)},${(bottom - level / maxLevel * (bottom - top)).toFixed(1)}`);
+
+            for (let gift = 0; gift * interval < maxTime; gift += giftStap) {
+                const start = gift * interval;
+                const naGift = piek * (1 - Math.exp(-k * interval * (gift + 1)));
+                const duur = Math.min(interval, maxTime - start);
+                addPoint(start, naGift - dosis);
+                for (let i = 0; i <= 24; i++) {
+                    addPoint(start + duur * i / 24, naGift * Math.exp(-k * duur * i / 24));
+                }
+            }
+            return `M${points.join('L')}`;
+        }
+
+        // Stippellijn per gemiddelde, met een label van twee regels ernaast.
+        // Labels die te dicht op elkaar zouden staan, schuiven uit elkaar.
+        function drawNierAverages(gemiddelde, gemiddeldeRef, maxLevel) {
+            const { top, bottom } = PK_CHART;
+            const labelHoogte = 26;
+            const averages = [{ suffix: '', value: gemiddelde }, { suffix: 'Ref', value: gemiddeldeRef }]
+                .sort((a, b) => b.value - a.value)
+                .map(average => ({ ...average, y: bottom - average.value / maxLevel * (bottom - top) }));
+            const onderste = Math.min(bottom - 8, Math.max(averages[1].y, averages[0].y + labelHoogte));
+            const labelY = [Math.min(averages[0].y, onderste - labelHoogte), onderste];
+
+            averages.forEach(({ suffix, value, y }, i) => {
+                const line = document.getElementById(`nierGemLine${suffix}`);
+                line.setAttribute('y1', y);
+                line.setAttribute('y2', y);
+                document.getElementById(`nierGemLabel${suffix}`).innerHTML =
+                    `<tspan x="294" y="${labelY[i] - 2}">Gemiddelde</tspan><tspan x="294" y="${labelY[i] + 10}">${formatPk(value)} mg</tspan>`;
+            });
+        }
+
+        function drawNierChart(normaal, schema, factor) {
+            document.getElementById('nierChartBox').classList.toggle('hidden', !schema);
+            if (!schema) return;
+
+            // De assen blijven gelijk bij een ander eigen schema, zodat je het verschil ziet.
+            // Alleen een hoge eigen dosis of een lang eigen interval maakt ze groter.
+            const { top, bottom } = PK_CHART;
+            const zonderAanpassing = { ...normaal, halfwaardetijd: schema.halfwaardetijd };
+            const axis = pkTimeAxis(Math.max(5 * schema.halfwaardetijd, 2 * normaal.interval / factor, 2 * schema.interval));
+            const maxLevel = niceMax(Math.max(steadyState(zonderAanpassing).piek, steadyState(schema).piek) * 1.05,
+                [1, 1.2, 1.5, 2, 3, 4, 6, 8, 10]);
+
+            document.getElementById('nierLineRef').setAttribute('d', sawtoothPath(normaal, axis.max, maxLevel));
+            document.getElementById('nierLine').setAttribute('d', sawtoothPath(schema, axis.max, maxLevel));
+
+            const gemiddelde = steadyState(schema).gemiddelde;
+            const gemiddeldeRef = steadyState(normaal).gemiddelde;
+            drawNierAverages(gemiddelde, gemiddeldeRef, maxLevel);
+
+            drawPkTicks('nier', axis, maxLevel);
+            document.getElementById('nierLegend').textContent = `Jouw patiënt (${schemaText(schema)})`;
+            document.getElementById('nierChart').setAttribute('aria-label',
+                `Hoeveelheid in het lichaam in de tijd: gemiddeld ${formatPk(gemiddelde)} mg bij jouw patiënt en ${formatPk(gemiddeldeRef)} mg bij registratie.`);
+        }
+
+        // Zonder overbodige nullen: 500 mg per 12 uur
+        function schemaText({ dosis, interval }) {
+            return `${parseFloat(formatPk(dosis))} mg per ${parseFloat(formatPk(interval))} uur`;
+        }
+
+        function calculateNier() {
+            const patient = readPositive('nier_patient');
+            const registratie = readWithDefault('nier_registratie', 70, value => value > 0);
+            const fePercentage = readWithDefault('nier_fe', 100, value => value >= 0 && value <= 100);
+            const dosis = readPositive('nier_dosis');
+            const interval = readPositive('nier_interval');
+            const normaleHalfwaardetijd = readPositive('nier_t_half');
+
+            const lines = [];
+            let normaal = null;
+            let schema = null;
+            let factor = null;
+
+            if (patient && registratie && fePercentage !== null) {
+                const nierfractie = Math.min(1, patient / registratie);
+                const fe = fePercentage / 100;
+                factor = fe * nierfractie + (1 - fe);
+                const halfwaardetijd = normaleHalfwaardetijd && normaleHalfwaardetijd / factor;
+                const verschil = (deel, richting) =>
+                    (1 / deel).toFixed(1) === '1.0' ? 'vrijwel gelijk' : `${(1 / deel).toFixed(1)}× ${richting}`;
+
+                lines.push(`Nierfunctie = ${nierfractie === 1 ? 'niet lager' : verschil(nierfractie, 'lager')}`);
+                lines.push(`Benodigde dosis per tijd = ${verschil(factor, 'lager')}`);
+                lines.push(`Halfwaardetijd = ${halfwaardetijd ? `${formatPk(halfwaardetijd)} uur, ` : ''}${verschil(factor, 'langer')}`);
+                if (fePercentage <= 30 || nierfractie >= 0.7) lines.push('Aanpassen is meestal niet nodig');
+
+                if (halfwaardetijd) {
+                    lines.push(`Steady state na ${formatPk(4 * halfwaardetijd)} tot ${formatPk(5 * halfwaardetijd)} uur`);
+                }
+
+                if (dosis && interval) {
+                    const eigenDosis = readPositive('nier_eigen_dosis');
+                    const eigenInterval = readPositive('nier_eigen_interval');
+                    const addSchema = (naam, nieuw) => {
+                        lines.push(`${naam} = ${schemaText(nieuw)}`);
+                        if (!halfwaardetijd) return;
+                        const { piek, dal, gemiddelde } = steadyState({ ...nieuw, halfwaardetijd });
+                        lines.push(`Piek ${formatPk(piek)}, dal ${formatPk(dal)}, gemiddelde ${formatPk(gemiddelde)} mg`);
+                    };
+
+                    if (factor < 1) {
+                        lines.push('', 'Voorstel om aan te passen:');
+                        addSchema('Dosis omlaag', { dosis: dosis * factor, interval });
+                        addSchema('Of interval langer', { dosis, interval: interval / factor });
+                    }
+                    lines.push('');
+                    const eigen = { dosis: eigenDosis || dosis, interval: eigenInterval || interval };
+                    addSchema(eigenDosis || eigenInterval ? 'Eigen schema' : 'Niet aangepast', eigen);
+
+                    if (halfwaardetijd) {
+                        normaal = { dosis, interval, halfwaardetijd: normaleHalfwaardetijd };
+                        schema = { ...eigen, halfwaardetijd };
+                        lines.push(`Gemiddelde bij registratie = ${formatPk(steadyState(normaal).gemiddelde)} mg`);
+                    }
+                }
+            }
+
+            currentNierText = lines.length > 0 ? lines.join('\n') : '-';
+            document.getElementById('nierResult').textContent = currentNierText;
+            drawNierChart(normaal, schema, factor);
+        }
+
+        ['nierForm', 'nierEigenForm'].forEach(id => {
+            document.getElementById(id).addEventListener('input', calculateNier);
+        });
+
+        setupCopy('copyButtonNier', () => currentNierText);
+
+        document.getElementById('resetButtonNier').addEventListener('click', function () {
+            document.getElementById('nierForm').reset();
+            document.getElementById('nierEigenForm').reset();
+            calculateNier();
+            showButtonFeedback(this, 'reset-done');
+        });
+
+        calculateNier();
 
         // ============================================================
         // Equivalente dosering corticosteroïden
