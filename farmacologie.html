@@ -264,13 +264,14 @@
                 <p class="note">Leeg = normale dosis of normaal interval</p>
             </form>
             <div class="pk-chart hidden" id="nierChartBox">
-                <svg id="nierChart" viewBox="0 -6 320 178" role="img" aria-label="Hoeveelheid in het lichaam in de tijd">
+                <svg id="nierChart" viewBox="0 -18 364 190" role="img" aria-label="Hoeveelheid in het lichaam in de tijd">
                     <line class="pk-axis" x1="34" y1="10" x2="34" y2="140"></line>
                     <line class="pk-axis" x1="34" y1="140" x2="290" y2="140"></line>
                     <path class="pk-line-ref" id="nierLineRef"></path>
                     <path class="pk-line" id="nierLine"></path>
                     <line class="pk-css" id="nierGemLine" x1="34" x2="290"></line>
-                    <text class="pk-text" id="nierGemLabel" x="294">Gem.</text>
+                    <text class="pk-text" x="4" y="-6">Hoeveelheid in het lichaam (mg)</text>
+                    <text class="pk-text" id="nierGemLabel" x="294">Gemiddelde</text>
                     <g class="pk-text" id="nierTicksY" text-anchor="end"></g>
                     <g class="pk-text" id="nierTicksX" text-anchor="middle"></g>
                     <text class="pk-text" id="nierAxisLabel" x="162" y="169" text-anchor="middle"></text>
@@ -279,13 +280,14 @@
                     <span class="pk-legend-item" id="nierLegend"></span>
                     <span class="pk-legend-item pk-legend-ref">Persoon bij registratie</span>
                 </div>
-                <p class="note table-note">Hoeveelheid in het lichaam in mg, vanaf de eerste gift. Stippellijn = gemiddelde bij registratie.</p>
+                <p class="note table-note">Vanaf de eerste gift. Stippellijn = gemiddelde bij registratie.</p>
             </div>
             <template id="nierUitleg">
                 <p><strong>Nierfunctie bij registratie:</strong> de nierfunctie van de typische persoon voor wie de normale dosis bij EMA of FDA is geregistreerd. Rowland &amp; Tozer nemen iemand van 60 jaar met een kreatinineklaring van 70 ml/min. Is een middel vooral bij jongere mensen onderzocht, vul dan een hogere waarde in.</p>
                 <p><strong>Hoe is die 70 berekend?</strong> Met Cockcroft-Gault: (140 − leeftijd) × gewicht × 1,23 (man) of 1,04 (vrouw) / kreatinine in µmol/l. Man, 60 jaar, 80 kg, kreatinine 106: 74 ml/min. Vrouw, 60 jaar, 70 kg, kreatinine 88: 66 ml/min. Gemiddeld 70.</p>
                 <p><strong>Dosis per tijd</strong> = normaal × (fe × nierfunctie patiënt / nierfunctie bij registratie + (1 − fe)). Alleen het deel via de nier (fe) neemt af. De halfwaardetijd wordt evenveel langer.</p>
                 <p><strong>Dosis of interval?</strong> Interval langer: zelfde piek en dal als normaal. Dosis omlaag: zelfde gemiddelde, maar vlakker.</p>
+                <p><strong>Het gemiddelde</strong> is over de tijd, niet het midden tussen piek en dal. Gemiddelde = dosis per uur × halfwaardetijd / 0,693.</p>
                 <p><strong>Steady state</strong> duurt langer. Bij een lagere dosis is daarom soms een oplaaddosis nodig.</p>
                 <p><strong>Dit is een versimpeling.</strong> De regel klopt niet bij een instabiele nierfunctie, dialyse, actieve metabolieten (M6G bij morfine), een veranderd verdelingsvolume (digoxine), veranderde eiwitbinding (fenytoïne), een lagere niet-renale klaring (bupropion) of verzadigbare kinetiek.</p>
                 <p><strong>Bronnen:</strong> Rowland &amp; Tozer, 5e druk, hoofdstuk 14 (p. 414) en 15 (p. 450-463). EMA-richtlijn nierfunctie (EMA/CHMP/83874/2014). FDA-richtlijn nierfunctie (maart 2024).</p>
