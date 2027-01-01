@@ -220,9 +220,9 @@
                     <input type="number" id="nier_patient" min="0" step="any" placeholder="Bijv. 20">
                 </div>
                 <div class="form-group">
-                    <label for="nier_typisch">Nierfunctie typische patiënt (ml/min)**</label>
-                    <input type="number" id="nier_typisch" min="0" step="any" placeholder="Bijv. 70">
-                    <div class="error" id="nier_typischError">Voer een waarde in van meer dan 0</div>
+                    <label for="nier_registratie">Nierfunctie bij registratie (ml/min)**</label>
+                    <input type="number" id="nier_registratie" min="0" step="any" placeholder="Bijv. 70">
+                    <div class="error" id="nier_registratieError">Voer een waarde in van meer dan 0</div>
                 </div>
                 <div class="form-group">
                     <label for="nier_fe">Deel via de nier, fe (%)***</label>
@@ -242,32 +242,15 @@
                     <input type="number" id="nier_t_half" min="0" step="any" placeholder="Bijv. 2">
                 </div>
                 <div class="form-group">
-                    <label>Aanpassing</label>
-                    <div class="radio-group">
-                        <label class="radio-label">
-                            <input type="radio" name="nier_keuze" value="geen" checked>
-                            Niet aanpassen
-                        </label>
-                        <label class="radio-label">
-                            <input type="radio" name="nier_keuze" value="dosis">
-                            Dosis omlaag
-                        </label>
-                        <label class="radio-label">
-                            <input type="radio" name="nier_keuze" value="interval">
-                            Interval langer
-                        </label>
-                        <label class="radio-label">
-                            <input type="radio" name="nier_keuze" value="zelf">
-                            Zelf interval kiezen
-                        </label>
-                    </div>
+                    <label for="nier_eigen_dosis">Eigen dosis (mg per gift)****</label>
+                    <input type="number" id="nier_eigen_dosis" min="0" step="any" placeholder="Optioneel">
                 </div>
-                <div class="form-group hidden" id="nierFieldInterval">
-                    <label for="nier_nieuw_interval">Nieuw doseerinterval (uur)</label>
-                    <input type="number" id="nier_nieuw_interval" min="0" step="any" placeholder="Bijv. 24">
+                <div class="form-group">
+                    <label for="nier_eigen_interval">Eigen doseerinterval (uur)****</label>
+                    <input type="number" id="nier_eigen_interval" min="0" step="any" placeholder="Optioneel">
                 </div>
             </form>
-            <p class="note">*Gebruik ml/min, niet ml/min/1,73 m²<br>**Leeg = 70 ml/min<br>***Leeg = 100%</p>
+            <p class="note">*Gebruik ml/min, niet ml/min/1,73 m²<br>**Van de typische persoon voor wie de normale dosis bij EMA of FDA is geregistreerd, leeg = 70<br>***Leeg = 100%<br>****Leeg = normale dosis of normaal interval</p>
 
             <div class="results show" id="nierResults">
                 <div class="result-item">
@@ -291,14 +274,14 @@
                 </svg>
                 <div class="pk-legend">
                     <span class="pk-legend-item" id="nierLegend"></span>
-                    <span class="pk-legend-item pk-legend-ref">Typische patiënt</span>
+                    <span class="pk-legend-item pk-legend-ref">Persoon bij registratie</span>
                 </div>
-                <p class="note table-note">Hoeveelheid in het lichaam in mg, vanaf de eerste gift. Stippellijn = gemiddelde van de typische patiënt.</p>
+                <p class="note table-note">Hoeveelheid in het lichaam in mg, vanaf de eerste gift. Stippellijn = gemiddelde bij registratie.</p>
             </div>
             <template id="nierUitleg">
-                <p><strong>Typische patiënt:</strong> de patiënt voor wie de normale dosering bedoeld is. Rowland &amp; Tozer nemen iemand van 60 jaar met een kreatinineklaring van 70 ml/min. Is een middel vooral bij jongere mensen onderzocht, vul dan een hogere waarde in.</p>
+                <p><strong>Nierfunctie bij registratie:</strong> de nierfunctie van de typische persoon voor wie de normale dosis bij EMA of FDA is geregistreerd. Rowland &amp; Tozer nemen iemand van 60 jaar met een kreatinineklaring van 70 ml/min. Is een middel vooral bij jongere mensen onderzocht, vul dan een hogere waarde in.</p>
                 <p><strong>Hoe is die 70 berekend?</strong> Met Cockcroft-Gault: (140 − leeftijd) × gewicht × 1,23 (man) of 1,04 (vrouw) / kreatinine in µmol/l. Man, 60 jaar, 80 kg, kreatinine 106: 74 ml/min. Vrouw, 60 jaar, 70 kg, kreatinine 88: 66 ml/min. Gemiddeld 70.</p>
-                <p><strong>Dosis per tijd</strong> = normaal × (fe × nierfunctie patiënt / typische patiënt + (1 − fe)). Alleen het deel via de nier (fe) neemt af. De halfwaardetijd wordt evenveel langer.</p>
+                <p><strong>Dosis per tijd</strong> = normaal × (fe × nierfunctie patiënt / nierfunctie bij registratie + (1 − fe)). Alleen het deel via de nier (fe) neemt af. De halfwaardetijd wordt evenveel langer.</p>
                 <p><strong>Dosis of interval?</strong> Interval langer: zelfde piek en dal als normaal. Dosis omlaag: zelfde gemiddelde, maar vlakker.</p>
                 <p><strong>Steady state</strong> duurt langer. Bij een lagere dosis is daarom soms een oplaaddosis nodig.</p>
                 <p><strong>Dit is een versimpeling.</strong> De regel klopt niet bij een instabiele nierfunctie, dialyse, actieve metabolieten (M6G bij morfine), een veranderd verdelingsvolume (digoxine), veranderde eiwitbinding (fenytoïne), een lagere niet-renale klaring (bupropion) of verzadigbare kinetiek.</p>
@@ -787,8 +770,8 @@
             document.getElementById('nierChartBox').classList.toggle('hidden', !schema);
             if (!schema) return;
 
-            // De assen hangen niet af van de gekozen aanpassing, zodat je het verschil ziet.
-            // Alleen een lang zelfgekozen interval kan ze groter maken.
+            // De assen blijven gelijk bij een ander eigen schema, zodat je het verschil ziet.
+            // Alleen een hoge eigen dosis of een lang eigen interval maakt ze groter.
             const { top, bottom } = PK_CHART;
             const zonderAanpassing = { ...normaal, halfwaardetijd: schema.halfwaardetijd };
             const axis = pkTimeAxis(Math.max(5 * schema.halfwaardetijd, 2 * normaal.interval / factor, 2 * schema.interval));
@@ -807,7 +790,7 @@
             drawPkTicks('nier', axis, maxLevel);
             document.getElementById('nierLegend').textContent = `Jouw patiënt (${schemaText(schema)})`;
             document.getElementById('nierChart').setAttribute('aria-label',
-                `Hoeveelheid in het lichaam in de tijd: gemiddeld ${formatPk(steadyState(schema).gemiddelde)} mg bij jouw patiënt en ${formatPk(gemiddelde)} mg bij de typische patiënt.`);
+                `Hoeveelheid in het lichaam in de tijd: gemiddeld ${formatPk(steadyState(schema).gemiddelde)} mg bij jouw patiënt en ${formatPk(gemiddelde)} mg bij registratie.`);
         }
 
         // Zonder overbodige nullen: 500 mg per 12 uur
@@ -815,23 +798,9 @@
             return `${parseFloat(formatPk(dosis))} mg per ${parseFloat(formatPk(interval))} uur`;
         }
 
-        // Nieuw schema bij de gekozen aanpassing, null zolang het eigen interval leeg is
-        function adjustSchema(keuze, dosis, interval, factor) {
-            if (keuze === 'dosis') return { dosis: dosis * factor, interval };
-            if (keuze === 'interval') return { dosis, interval: interval / factor };
-            if (keuze === 'zelf') {
-                const nieuwInterval = readPositive('nier_nieuw_interval');
-                return nieuwInterval && { dosis: dosis * factor * nieuwInterval / interval, interval: nieuwInterval };
-            }
-            return { dosis, interval };
-        }
-
         function calculateNier() {
-            const keuze = document.querySelector('input[name="nier_keuze"]:checked').value;
-            document.getElementById('nierFieldInterval').classList.toggle('hidden', keuze !== 'zelf');
-
             const patient = readPositive('nier_patient');
-            const typisch = readWithDefault('nier_typisch', 70, value => value > 0);
+            const registratie = readWithDefault('nier_registratie', 70, value => value > 0);
             const fePercentage = readWithDefault('nier_fe', 100, value => value >= 0 && value <= 100);
             const dosis = readPositive('nier_dosis');
             const interval = readPositive('nier_interval');
@@ -842,8 +811,8 @@
             let schema = null;
             let factor = null;
 
-            if (patient && typisch && fePercentage !== null) {
-                const nierfractie = Math.min(1, patient / typisch);
+            if (patient && registratie && fePercentage !== null) {
+                const nierfractie = Math.min(1, patient / registratie);
                 const fe = fePercentage / 100;
                 factor = fe * nierfractie + (1 - fe);
                 const halfwaardetijd = normaleHalfwaardetijd && normaleHalfwaardetijd / factor;
@@ -855,17 +824,34 @@
                 lines.push(`Halfwaardetijd = ${halfwaardetijd ? `${formatPk(halfwaardetijd)} uur, ` : ''}${verschil(factor, 'langer')}`);
                 if (fePercentage <= 30 || nierfractie >= 0.7) lines.push('Aanpassen is meestal niet nodig');
 
-                const nieuw = dosis && interval && adjustSchema(keuze, dosis, interval, factor);
-                if (nieuw) lines.push(`Schema = ${schemaText(nieuw)}`);
-                if (nieuw && halfwaardetijd) {
-                    normaal = { dosis, interval, halfwaardetijd: normaleHalfwaardetijd };
-                    schema = { ...nieuw, halfwaardetijd };
-                    const { piek, dal, gemiddelde } = steadyState(schema);
-                    lines.push(`Piek = ${formatPk(piek)} mg, dal = ${formatPk(dal)} mg`);
-                    lines.push(`Gemiddelde = ${formatPk(gemiddelde)} mg (typisch ${formatPk(steadyState(normaal).gemiddelde)} mg)`);
-                }
                 if (halfwaardetijd) {
                     lines.push(`Steady state na ${formatPk(4 * halfwaardetijd)} tot ${formatPk(5 * halfwaardetijd)} uur`);
+                }
+
+                if (dosis && interval) {
+                    const eigenDosis = readPositive('nier_eigen_dosis');
+                    const eigenInterval = readPositive('nier_eigen_interval');
+                    const addSchema = (naam, nieuw) => {
+                        lines.push(`${naam} = ${schemaText(nieuw)}`);
+                        if (!halfwaardetijd) return;
+                        const { piek, dal, gemiddelde } = steadyState({ ...nieuw, halfwaardetijd });
+                        lines.push(`Piek ${formatPk(piek)}, dal ${formatPk(dal)}, gemiddelde ${formatPk(gemiddelde)} mg`);
+                    };
+
+                    if (factor < 1) {
+                        lines.push('', 'Voorstel om aan te passen:');
+                        addSchema('Dosis omlaag', { dosis: dosis * factor, interval });
+                        addSchema('Of interval langer', { dosis, interval: interval / factor });
+                    }
+                    lines.push('');
+                    const eigen = { dosis: eigenDosis || dosis, interval: eigenInterval || interval };
+                    addSchema(eigenDosis || eigenInterval ? 'Eigen schema' : 'Niet aangepast', eigen);
+
+                    if (halfwaardetijd) {
+                        normaal = { dosis, interval, halfwaardetijd: normaleHalfwaardetijd };
+                        schema = { ...eigen, halfwaardetijd };
+                        lines.push(`Gemiddelde bij registratie = ${formatPk(steadyState(normaal).gemiddelde)} mg`);
+                    }
                 }
             }
 
