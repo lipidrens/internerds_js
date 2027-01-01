@@ -269,9 +269,11 @@
                     <line class="pk-axis" x1="34" y1="140" x2="290" y2="140"></line>
                     <path class="pk-line-ref" id="nierLineRef"></path>
                     <path class="pk-line" id="nierLine"></path>
-                    <line class="pk-css" id="nierGemLine" x1="34" x2="290"></line>
+                    <line class="pk-css" id="nierGemLineRef" x1="34" x2="290"></line>
+                    <line class="pk-css pk-css-main" id="nierGemLine" x1="34" x2="290"></line>
                     <text class="pk-text" x="4" y="-6">Hoeveelheid in het lichaam (mg)</text>
-                    <text class="pk-text" id="nierGemLabel" x="294">Gemiddelde</text>
+                    <text class="pk-text" id="nierGemLabelRef"></text>
+                    <text class="pk-text pk-text-main" id="nierGemLabel"></text>
                     <g class="pk-text" id="nierTicksY" text-anchor="end"></g>
                     <g class="pk-text" id="nierTicksX" text-anchor="middle"></g>
                     <text class="pk-text" id="nierAxisLabel" x="162" y="169" text-anchor="middle"></text>
@@ -280,7 +282,7 @@
                     <span class="pk-legend-item" id="nierLegend"></span>
                     <span class="pk-legend-item pk-legend-ref">Persoon bij registratie</span>
                 </div>
-                <p class="note table-note">Vanaf de eerste gift. Stippellijn = gemiddelde bij registratie.</p>
+                <p class="note table-note">Vanaf de eerste gift. Stippellijnen = gemiddelde in steady state.</p>
             </div>
             <template id="nierUitleg">
                 <p><strong>Nierfunctie bij registratie:</strong> de nierfunctie van de typische persoon voor wie de normale dosis bij EMA of FDA is geregistreerd. Rowland &amp; Tozer nemen iemand van 60 jaar met een kreatinineklaring van 70 ml/min. Is een middel vooral bij jongere mensen onderzocht, vul dan een hogere waarde in.</p>
@@ -771,6 +773,26 @@
             return `M${points.join('L')}`;
         }
 
+        // Stippellijn per gemiddelde, met een label van twee regels ernaast.
+        // Labels die te dicht op elkaar zouden staan, schuiven uit elkaar.
+        function drawNierAverages(gemiddelde, gemiddeldeRef, maxLevel) {
+            const { top, bottom } = PK_CHART;
+            const labelHoogte = 26;
+            const averages = [{ suffix: '', value: gemiddelde }, { suffix: 'Ref', value: gemiddeldeRef }]
+                .sort((a, b) => b.value - a.value)
+                .map(average => ({ ...average, y: bottom - average.value / maxLevel * (bottom - top) }));
+            const onderste = Math.min(bottom - 8, Math.max(averages[1].y, averages[0].y + labelHoogte));
+            const labelY = [Math.min(averages[0].y, onderste - labelHoogte), onderste];
+
+            averages.forEach(({ suffix, value, y }, i) => {
+                const line = document.getElementById(`nierGemLine${suffix}`);
+                line.setAttribute('y1', y);
+                line.setAttribute('y2', y);
+                document.getElementById(`nierGemLabel${suffix}`).innerHTML =
+                    `<tspan x="294" y="${labelY[i] - 2}">Gemiddelde</tspan><tspan x="294" y="${labelY[i] + 10}">${formatPk(value)} mg</tspan>`;
+            });
+        }
+
         function drawNierChart(normaal, schema, factor) {
             document.getElementById('nierChartBox').classList.toggle('hidden', !schema);
             if (!schema) return;
@@ -786,16 +808,14 @@
             document.getElementById('nierLineRef').setAttribute('d', sawtoothPath(normaal, axis.max, maxLevel));
             document.getElementById('nierLine').setAttribute('d', sawtoothPath(schema, axis.max, maxLevel));
 
-            const gemiddelde = steadyState(normaal).gemiddelde;
-            const gemY = bottom - gemiddelde / maxLevel * (bottom - top);
-            document.getElementById('nierGemLine').setAttribute('y1', gemY);
-            document.getElementById('nierGemLine').setAttribute('y2', gemY);
-            document.getElementById('nierGemLabel').setAttribute('y', gemY + 4);
+            const gemiddelde = steadyState(schema).gemiddelde;
+            const gemiddeldeRef = steadyState(normaal).gemiddelde;
+            drawNierAverages(gemiddelde, gemiddeldeRef, maxLevel);
 
             drawPkTicks('nier', axis, maxLevel);
             document.getElementById('nierLegend').textContent = `Jouw patiënt (${schemaText(schema)})`;
             document.getElementById('nierChart').setAttribute('aria-label',
-                `Hoeveelheid in het lichaam in de tijd: gemiddeld ${formatPk(steadyState(schema).gemiddelde)} mg bij jouw patiënt en ${formatPk(gemiddelde)} mg bij registratie.`);
+                `Hoeveelheid in het lichaam in de tijd: gemiddeld ${formatPk(gemiddelde)} mg bij jouw patiënt en ${formatPk(gemiddeldeRef)} mg bij registratie.`);
         }
 
         // Zonder overbodige nullen: 500 mg per 12 uur

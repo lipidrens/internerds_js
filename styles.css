@@ -693,6 +693,15 @@ input[type="text"]:focus {
     font-size: 0.6875rem;
 }
 
+/* Gemiddelde van de blauwe lijn */
+.pk-css-main {
+    stroke: var(--primary-blue);
+}
+
+.pk-text-main {
+    fill: var(--primary-blue);
+}
+
 .pk-legend {
     display: flex;
     flex-wrap: wrap;
